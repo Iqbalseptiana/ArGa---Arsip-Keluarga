@@ -1114,7 +1114,7 @@
       const downloadUrl = driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : doc.link;
 
       document.getElementById('prevTitle').textContent = doc.title;
-      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} â€? ${doc.ownerName || doc.owner}`;
+      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} \u2022 ${doc.ownerName || doc.owner}`;
       document.getElementById('prevContent').innerHTML = `<iframe src="${previewUrl}" class="w-full h-[360px] rounded-xl border-0 bg-white" allow="autoplay"></iframe>`;
 
       const notesBox = document.getElementById('prevNotesBox');
