@@ -645,7 +645,8 @@
       pendingFile: null, // { dataUrl, mimeType, fileName, size }
       masterInputMode: 'upload', // 'upload' | 'link'
       previewDocId: null,
-      deleteMemberUsername: null
+      deleteMemberUsername: null,
+      cloudSynced: false
     };
 
     // ==================== HELPER ====================
@@ -663,7 +664,7 @@
         if (!Array.isArray(state.users)) state.users = [];
       } catch { state.users = []; }
 
-      // Pastikan akun master selalu ada
+      // Pastikan akun master selalu ada di lokal saja (JANGAN panggil syncToCloud di sini!)
       if (!state.users.some(u => u.username.toLowerCase() === 'master')) {
         state.users.unshift({
           username: 'master',
@@ -672,7 +673,7 @@
           email: '',
           role: 'master'
         });
-        saveUsers();
+        localStorage.setItem(KEYS.users, JSON.stringify(state.users));
       }
 
       try {
@@ -681,8 +682,12 @@
       } catch { state.docs = []; }
     }
 
-    // Simpan lokal sebagai cache + otomatis kirim ke Google Drive
+    // Simpan lokal sebagai cache + otomatis kirim ke Google Drive HANYA jika cloud sudah tersinkron
     async function syncToCloud() {
+      if (!state.cloudSynced) {
+        console.warn('Sync dibatalkan: menunggu data cloud selesai dimuat agar tidak menimpa data lama.');
+        return;
+      }
       try {
         await fetch(DEFAULT_GAS_URL, {
           method: 'POST',
@@ -709,6 +714,8 @@
           state.docs = data.docs;
           localStorage.setItem(KEYS.docs, JSON.stringify(state.docs));
         }
+        // Tandai bahwa data terbaru dari Google Drive sudah berhasil dimuat
+        state.cloudSynced = true;
         if (state.currentUser) {
           const updatedMe = state.users.find(u => u.username === state.currentUser.username);
           if (updatedMe) state.currentUser = updatedMe;
