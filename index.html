@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-ui-theme="liquid">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -22,7 +22,10 @@
           colors: {
             arga: {
               navy: '#1e3a5f',
-              navyDark: '#12263f'
+              navyDark: '#152a45',
+              slate: '#eef3f8',
+              card: 'rgba(255, 255, 255, 0.78)',
+              cardDark: 'rgba(30, 41, 59, 0.78)'
             }
           }
         }
@@ -31,519 +34,126 @@
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-    * { box-sizing: border-box; }
-    html, body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-      min-height: 100vh;
-      margin: 0;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
     body {
-      color: #0f172a;
-      transition: background 0.35s ease, color 0.3s ease;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #e8f0f7 0%, #f4f7fb 50%, #e4edf5 100%);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
     }
     html.dark body {
-      color: #f8fafc;
-    }
-
-    .hidden { display: none !important; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* ==================== LIQUID GLASS THEME (DEFAULT) ==================== */
-    html[data-ui-theme="liquid"] body {
-      background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 38%, #e0e7ff 70%, #f0f9ff 100%);
-      background-attachment: fixed;
-    }
-    html.dark[data-ui-theme="liquid"] body {
-      background: linear-gradient(160deg, #020617 0%, #0b1528 45%, #0f172a 75%, #030712 100%);
-      background-attachment: fixed;
-    }
-
-    /* Ambient Mesh Orbs for Color Refraction */
-    .mesh-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(72px);
-      opacity: 0.78;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 340px; height: 340px;
-      top: -90px; left: -80px;
-      background: radial-gradient(circle, #38bdf8 0%, #0ea5e9 55%, transparent 75%);
-    }
-    .orb-2 {
-      width: 320px; height: 320px;
-      top: 12%; right: -100px;
-      background: radial-gradient(circle, #818cf8 0%, #6366f1 55%, transparent 75%);
-      animation-duration: 22s;
-      animation-delay: -5s;
-    }
-    .orb-3 {
-      width: 360px; height: 360px;
-      bottom: 8%; left: -90px;
-      background: radial-gradient(circle, #22d3ee 0%, #06b6d4 50%, transparent 75%);
-      animation-duration: 20s;
-      animation-delay: -10s;
-    }
-    .orb-4 {
-      width: 300px; height: 300px;
-      bottom: -80px; right: -40px;
-      background: radial-gradient(circle, #c084fc 0%, #a855f7 50%, transparent 75%);
-      animation-duration: 25s;
-      animation-delay: -3s;
-    }
-    html.dark[data-ui-theme="liquid"] .orb { opacity: 0.52; filter: blur(84px); }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(24px, 32px) scale(1.08); }
-      100% { transform: translate(-18px, 16px) scale(0.95); }
-    }
-
-    /* Multi-layered Liquid Glass Optics */
-    html[data-ui-theme="liquid"] .lg-surface {
-      position: relative;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.56) 0%,
-        rgba(255, 255, 255, 0.24) 55%,
-        rgba(255, 255, 255, 0.34) 100%
-      );
-      backdrop-filter: blur(24px) saturate(1.9);
-      -webkit-backdrop-filter: blur(24px) saturate(1.9);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 14px 36px -10px rgba(15, 23, 42, 0.14),
-        0 4px 12px -2px rgba(30, 58, 95, 0.08),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-        inset 1px 0 0 rgba(255, 255, 255, 0.52),
-        inset -1px 0 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    }
-    html[data-ui-theme="liquid"] .lg-surface::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: linear-gradient(
-        130deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(255, 255, 255, 0.06) 36%,
-        transparent 58%,
-        rgba(255, 255, 255, 0.18) 100%
-      );
-      z-index: 1;
-    }
-    .lg-surface > * {
-      position: relative;
-      z-index: 2;
-    }
-    html.dark[data-ui-theme="liquid"] .lg-surface {
-      background: linear-gradient(
-        145deg,
-        rgba(30, 41, 59, 0.62) 0%,
-        rgba(15, 23, 42, 0.42) 55%,
-        rgba(30, 41, 59, 0.48) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow:
-        0 18px 42px -10px rgba(0, 0, 0, 0.55),
-        0 4px 12px -2px rgba(0, 0, 0, 0.35),
-        inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-        inset 1px 0 0 rgba(255, 255, 255, 0.16);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-surface::after {
-      background: linear-gradient(
-        130deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.02) 38%,
-        transparent 62%,
-        rgba(56, 189, 248, 0.08) 100%
-      );
-    }
-
-    .lg-press:active { transform: scale(0.96); }
-
-    /* Caustic Rim Overlay (.lg-layer) */
-    html[data-ui-theme="liquid"] .lg-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 1;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        inset 0 -1px 2px rgba(56, 189, 248, 0.18);
-    }
-
-    /* Liquid Glass Navy Badge (Logo) */
-    html[data-ui-theme="liquid"] .lg-badge {
-      position: relative;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.85) 0%, rgba(30, 58, 95, 0.92) 60%, rgba(15, 23, 42, 0.95) 100%);
-      backdrop-filter: blur(20px) saturate(1.8);
-      -webkit-backdrop-filter: blur(20px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      box-shadow:
-        0 10px 24px -6px rgba(30, 58, 95, 0.45),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    /* Liquid Glass Icon Box inside Bento Cards & List Items */
-    html[data-ui-theme="liquid"] .lg-icon-box {
-      position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.26) 100%);
-      backdrop-filter: blur(16px) saturate(1.8);
-      -webkit-backdrop-filter: blur(16px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow:
-        0 6px 16px -4px rgba(30, 58, 95, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-icon-box {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.24) 0%, rgba(15, 23, 42, 0.42) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 6px 16px -4px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-
-    /* Primary & Ghost Buttons */
-    html[data-ui-theme="liquid"] .lg-btn-primary {
-      background: linear-gradient(145deg, rgba(30, 58, 95, 0.92) 0%, rgba(18, 38, 63, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow:
-        0 10px 24px -6px rgba(30, 58, 95, 0.42),
-        inset 0 1.2px 0 rgba(255, 255, 255, 0.45),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.15);
-    }
-    html[data-ui-theme="liquid"] .lg-btn-primary:hover { filter: brightness(1.06); }
-
-    html[data-ui-theme="liquid"] .lg-btn-ghost {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.26) 100%);
-      backdrop-filter: blur(16px) saturate(1.7);
-      -webkit-backdrop-filter: blur(16px) saturate(1.7);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 6px 18px -6px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-btn-ghost {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0.45) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-        html[data-ui-theme="liquid"] .lg-btn-emerald {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.85) 0%, rgba(5, 150, 105, 0.92) 100%);
-      backdrop-filter: blur(18px) saturate(1.8);
-      -webkit-backdrop-filter: blur(18px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow:
-        0 10px 24px -6px rgba(5, 150, 105, 0.45),
-        inset 0 1.2px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-    }
-    html[data-ui-theme="liquid"] .lg-btn-emerald:hover { filter: brightness(1.06); }
-
-    html[data-ui-theme="liquid"] .lg-btn-danger {
-      background: linear-gradient(145deg, rgba(239, 68, 68, 0.85) 0%, rgba(220, 38, 38, 0.92) 100%);
-      backdrop-filter: blur(18px) saturate(1.8);
-      -webkit-backdrop-filter: blur(18px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow:
-        0 10px 24px -6px rgba(220, 38, 38, 0.45),
-        inset 0 1.2px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-    }
-    html[data-ui-theme="liquid"] .lg-btn-danger:hover { filter: brightness(1.06); }
-
-    html[data-ui-theme="liquid"] .lg-card-emerald {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.10) 100%);
-      backdrop-filter: blur(18px) saturate(1.8);
-      -webkit-backdrop-filter: blur(18px) saturate(1.8);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      box-shadow:
-        0 10px 24px -8px rgba(5, 150, 105, 0.22),
-        inset 0 1.2px 0 rgba(255, 255, 255, 0.6),
-        inset 0 -1px 0 rgba(16, 185, 129, 0.18);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-card-emerald {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 78, 59, 0.35) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    /* Inputs */
-    html[data-ui-theme="liquid"] .lg-input {
-      background: rgba(255, 255, 255, 0.52);
-      backdrop-filter: blur(18px) saturate(1.8);
-      -webkit-backdrop-filter: blur(18px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        inset 0 2px 6px rgba(15, 23, 42, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        0 6px 18px -6px rgba(30, 58, 95, 0.1);
-      color: #0f172a;
-    }
-    html[data-ui-theme="liquid"] .lg-input:focus {
-      border-color: rgba(30, 58, 95, 0.45);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-input {
-      background: rgba(15, 23, 42, 0.54);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Elevated + FAB Button */
-    html[data-ui-theme="liquid"] .lg-fab {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 242, 254, 0.65) 100%);
-      backdrop-filter: blur(24px) saturate(2);
-      -webkit-backdrop-filter: blur(24px) saturate(2);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 10px 24px -4px rgba(30, 58, 95, 0.28),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(14, 165, 233, 0.25);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-fab {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.38) 0%, rgba(30, 41, 59, 0.78) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.38);
-      box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.6), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    /* Floating Navigation Capsule */
-    html[data-ui-theme="liquid"] .lg-nav-capsule {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.28) 100%);
-      backdrop-filter: blur(28px) saturate(2.1);
-      -webkit-backdrop-filter: blur(28px) saturate(2.1);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow:
-        0 18px 40px -8px rgba(15, 23, 42, 0.22),
-        0 4px 12px -2px rgba(30, 58, 95, 0.1),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.35);
-    }
-    html.dark[data-ui-theme="liquid"] .lg-nav-capsule {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.54) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.65), inset 0 1.2px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    .lg-modal-backdrop {
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    /* ==================== KLASIK (RINGAN) THEME — STRICT SCOPED OVERRIDE ==================== */
-    html[data-ui-theme="classic"] body {
-      background: linear-gradient(180deg, #e8f0f7 0%, #f4f7fb 50%, #e4edf5 100%);
-      background-attachment: fixed;
-    }
-    html.dark[data-ui-theme="classic"] body {
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      background-attachment: fixed;
+      color: #f1f5f9;
     }
-    html[data-ui-theme="classic"] .mesh-bg,
-    html[data-ui-theme="classic"] .lg-layer,
-    html[data-ui-theme="classic"] .lg-host::before,
-    html[data-ui-theme="classic"] .lg-surface::after {
-      display: none !important;
-    }
-    html[data-ui-theme="classic"] .lg-surface {
-      background: rgba(255, 255, 255, 0.86);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 8px 24px -6px rgba(30, 58, 95, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.7);
     }
-    html.dark[data-ui-theme="classic"] .lg-surface {
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    html.dark .glass-card {
+      background: rgba(30, 41, 59, 0.78);
       box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    html[data-ui-theme="classic"] .lg-nav-capsule {
-      background: rgba(255, 255, 255, 0.92);
+    .floating-nav {
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 12px 32px -4px rgba(30, 58, 95, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
-    html.dark[data-ui-theme="classic"] .lg-nav-capsule {
-      background: rgba(15, 23, 42, 0.92);
+    html.dark .floating-nav {
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
     }
-    html[data-ui-theme="classic"] .lg-badge {
-      background: #1e3a5f;
-      border: none;
-      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
-    }
-    html[data-ui-theme="classic"] .lg-icon-box {
-      background: rgba(30, 58, 95, 0.1);
-      border: none;
-      box-shadow: none;
-    }
-    html.dark[data-ui-theme="classic"] .lg-icon-box {
-      background: rgba(14, 165, 233, 0.2);
-    }
-    html[data-ui-theme="classic"] .lg-btn-primary {
-      background: #1e3a5f;
-      border: none;
-      box-shadow: 0 6px 16px -4px rgba(30, 58, 95, 0.3);
-    }
-    html[data-ui-theme="classic"] .lg-btn-ghost {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(30, 58, 95, 0.2);
-      box-shadow: none;
-    }
-    html.dark[data-ui-theme="classic"] .lg-btn-ghost {
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(100, 116, 139, 0.5);
-    }
-        html[data-ui-theme="classic"] .lg-btn-emerald {
-      background: #059669;
-      border: none;
-      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.35);
-    }
-    html[data-ui-theme="classic"] .lg-btn-danger {
-      background: #dc2626;
-      border: none;
-      box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.35);
-    }
-    html[data-ui-theme="classic"] .lg-card-emerald {
-      background: rgba(236, 253, 245, 0.9);
-      border: 1px solid #a7f3d0;
-    }
-    html.dark[data-ui-theme="classic"] .lg-card-emerald {
-      background: rgba(6, 78, 59, 0.35);
-      border: 1px solid #065f46;
-    }
-    html[data-ui-theme="classic"] .lg-input {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #cbd5e1;
+    .soft-input {
+      background: rgba(255, 255, 255, 0.9);
       box-shadow: inset 0 2px 5px rgba(30, 58, 95, 0.06);
-      color: #0f172a;
     }
-    html.dark[data-ui-theme="classic"] .lg-input {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid #334155;
+    html.dark .soft-input {
+      background: rgba(15, 23, 42, 0.75);
       color: #f8fafc;
       box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
     }
-    html[data-ui-theme="classic"] .lg-fab {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    .bento-card:active {
+      transform: scale(0.97);
     }
-    html.dark[data-ui-theme="classic"] .lg-fab {
-      background: #1e293b;
-      border: 1px solid #475569;
-    }
-    html[data-ui-theme="classic"] .lg-modal-backdrop {
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased">
-
-  <!-- Ambient Mesh Orbs (Hidden automatically in Klasik mode) -->
-  <div class="mesh-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-  </div>
+<body class="text-slate-800 dark:text-slate-100 antialiased">
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 lg-modal-backdrop">
-    <div class="w-full max-w-sm lg-surface rounded-[32px] p-7">
-      <div class="lg-layer"></div>
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-gradient-to-br from-[#e2ecf6] via-[#f3f7fb] to-[#dbe7f3] dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div class="w-full max-w-sm glass-card rounded-3xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 rounded-[22px] lg-badge text-white flex items-center justify-center mb-3">
+        <div class="w-16 h-16 rounded-2xl bg-[#1e3a5f] text-white flex items-center justify-center shadow-lg mb-3">
           <i class="fa-solid fa-house-lock text-2xl"></i>
         </div>
         <h1 class="text-xl font-extrabold tracking-tight text-[#1e3a5f] dark:text-white">ArGa - Arsip Keluarga</h1>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Masuk untuk mengakses brankas dokumen keluarga</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masuk untuk mengakses brankas dokumen keluarga</p>
       </div>
 
       <form id="loginForm" novalidate class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Username</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username</label>
           <div class="relative">
-            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
+            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
             <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username"
-              class="lg-input w-full pl-10 pr-4 py-3 rounded-2xl text-sm outline-none" />
+              class="soft-input w-full pl-10 pr-4 py-3 rounded-2xl text-sm outline-none border border-slate-200/80 dark:border-slate-700 focus:border-[#1e3a5f]" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Password</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
           <div class="relative">
-            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
             <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"
-              class="lg-input w-full pl-10 pr-10 py-3 rounded-2xl text-sm outline-none" />
-            <button type="button" id="toggleLoginPass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 z-10">
+              class="soft-input w-full pl-10 pr-10 py-3 rounded-2xl text-sm outline-none border border-slate-200/80 dark:border-slate-700 focus:border-[#1e3a5f]" />
+            <button type="button" id="toggleLoginPass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
               <i class="fa-regular fa-eye text-sm"></i>
             </button>
           </div>
         </div>
 
-        <p id="loginError" class="hidden text-xs text-red-600 dark:text-red-300 font-semibold bg-red-500/15 border border-red-400/30 rounded-xl px-3 py-2"></p>
+        <p id="loginError" class="hidden text-xs text-red-600 dark:text-red-400 font-medium bg-red-50 dark:bg-red-900/30 rounded-xl px-3 py-2"></p>
 
         <button type="submit" id="btnLoginSubmit"
-          class="w-full py-3.5 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition">
+          class="w-full py-3.5 rounded-2xl bg-[#1e3a5f] hover:bg-[#152a45] text-white font-bold text-sm shadow-lg transition active:scale-[0.98]">
           Masuk
         </button>
 
         <button type="button" id="btnFingerprintLogin"
-          class="w-full py-3 rounded-2xl lg-btn-ghost text-[#1e3a5f] dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 lg-press transition">
+          class="w-full py-3 rounded-2xl border border-[#1e3a5f]/25 dark:border-slate-600 bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 text-[#1e3a5f] dark:text-slate-100 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
           <i class="fa-solid fa-fingerprint text-lg"></i>
           Masuk dengan Sidik Jari
         </button>
       </form>
-      <p class="text-[11px] text-center text-slate-600 dark:text-slate-400 mt-5">Dibuat oleh : <b>Iqbal Septiana</b></p>
+      <p class="text-[11px] text-center text-slate-400 mt-5">Dibuat oleh : <b>Iqbal Septiana</b></p>
     </div>
   </div>
 
   <!-- ==================== MAIN APP ==================== -->
-  <div id="mainApp" class="hidden relative z-10 max-w-md mx-auto min-h-screen px-4 pt-5 pb-32">
+  <div id="mainApp" class="hidden max-w-md mx-auto min-h-screen px-4 pt-5 pb-28">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-3 mb-4">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-[14px] lg-badge text-white flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-[#1e3a5f] text-white flex items-center justify-center shadow-md shrink-0">
           <i class="fa-solid fa-house text-base"></i>
         </div>
         <h1 class="text-base font-extrabold text-[#1e3a5f] dark:text-white truncate">ArGa - Arsip Keluarga</h1>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="btnThemeToggle" title="Mode Gelap / Terang"
-          class="w-10 h-10 rounded-[14px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-amber-300">
+          class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-amber-300 transition active:scale-95">
           <i id="themeIconSun" class="fa-regular fa-sun text-base"></i>
           <i id="themeIconMoon" class="fa-regular fa-moon text-base hidden"></i>
         </button>
         <button type="button" id="btnOpenProfile" title="Menu Profil"
-          class="w-10 h-10 rounded-[14px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-white">
+          class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-white transition active:scale-95">
           <i class="fa-regular fa-circle-user text-lg"></i>
         </button>
       </div>
@@ -551,19 +161,19 @@
 
     <!-- Search Bar -->
     <div class="relative mb-5">
-      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
       <input id="searchInput" type="text" placeholder="Cari dokumen..."
-        class="lg-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm outline-none" />
+        class="soft-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm outline-none border border-white/80 dark:border-slate-700" />
     </div>
 
     <!-- Greeting + Scope Toggle -->
     <div class="flex items-center justify-between gap-2 mb-5">
       <div class="min-w-0">
-        <p id="greetingTime" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Selamat siang</p>
+        <p id="greetingTime" class="text-xs font-medium text-slate-500 dark:text-slate-400">Selamat siang</p>
         <h2 id="greetingName" class="text-lg font-extrabold text-[#1e3a5f] dark:text-white tracking-tight truncate uppercase">MASTER ARGA</h2>
       </div>
       <button type="button" id="btnScopeToggle"
-        class="lg-surface lg-press px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] dark:text-white shrink-0">
+        class="glass-card px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] dark:text-white shrink-0 transition active:scale-95">
         <i id="scopeIcon" class="fa-solid fa-users text-sm"></i>
         <span id="scopeLabel">Keluarga</span>
       </button>
@@ -574,110 +184,110 @@
       <div class="grid grid-cols-2 gap-3.5">
         <!-- Identitas & Kependudukan (Tall Left Card) -->
         <button type="button" data-cat="identitas"
-          class="lg-surface lg-press rounded-[26px] p-4 row-span-2 flex flex-col justify-between text-left min-h-[214px]">
-          <div class="w-16 h-16 rounded-[20px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center mt-1">
+          class="bento-card glass-card rounded-3xl p-4 row-span-2 flex flex-col justify-between text-left transition min-h-[210px]">
+          <div class="w-16 h-16 rounded-2xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center mt-2">
             <i class="fa-regular fa-id-card text-4xl"></i>
           </div>
           <div class="mt-6">
             <h3 class="font-extrabold text-[15px] leading-snug text-[#1e3a5f] dark:text-white">Identitas &amp; Kependudukan</h3>
-            <p id="count-identitas" class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-1">0 dokumen</p>
+            <p id="count-identitas" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 dokumen</p>
           </div>
         </button>
 
         <!-- Keuangan -->
         <button type="button" data-cat="keuangan"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[100px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[98px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-wallet text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Keuangan</h3>
-            <p id="count-keuangan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-keuangan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
         <!-- Pekerjaan -->
         <button type="button" data-cat="pekerjaan"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[100px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[98px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-briefcase text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Pekerjaan</h3>
-            <p id="count-pekerjaan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-pekerjaan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
         <!-- Pendidikan -->
         <button type="button" data-cat="pendidikan"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Pendidikan</h3>
-            <p id="count-pendidikan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-pendidikan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
         <!-- Kesehatan -->
         <button type="button" data-cat="kesehatan"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-heart-pulse text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Kesehatan</h3>
-            <p id="count-kesehatan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-kesehatan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
         <!-- Transportasi -->
         <button type="button" data-cat="transportasi"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="px-2.5 h-10 rounded-[14px] lg-icon-box flex items-center gap-1.5 text-[#1e3a5f] dark:text-sky-300 w-fit">
-            <i class="fa-solid fa-car text-base"></i>
-            <i class="fa-solid fa-motorcycle text-sm"></i>
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="flex items-center gap-1.5 text-[#1e3a5f] dark:text-sky-300">
+            <i class="fa-solid fa-car text-lg"></i>
+            <i class="fa-solid fa-motorcycle text-base"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Transportasi</h3>
-            <p id="count-transportasi" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-transportasi" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
         <!-- Sertifikat -->
         <button type="button" data-cat="sertifikat"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-award text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Sertifikat</h3>
-            <p id="count-sertifikat" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-sertifikat" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
-        <!-- Properti -->
+        <!-- Properti (Paling Bawah) -->
         <button type="button" data-cat="properti"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-house-chimney text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Properti</h3>
-            <p id="count-properti" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-properti" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
 
-        <!-- Lain-Lain -->
+        <!-- Lain-Lain (Paling Bawah) -->
         <button type="button" data-cat="lainnya"
-          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
-          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
+          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-folder-open text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Lain-Lain</h3>
-            <p id="count-lainnya" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
+            <p id="count-lainnya" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
           </div>
         </button>
       </div>
@@ -687,37 +297,37 @@
     <section id="viewList" class="hidden">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
-          <button type="button" id="btnBackHome" class="hidden w-9 h-9 rounded-[12px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-white">
+          <button type="button" id="btnBackHome" class="hidden w-8 h-8 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-white">
             <i class="fa-solid fa-arrow-left text-xs"></i>
           </button>
           <h3 id="listTitle" class="font-extrabold text-base text-[#1e3a5f] dark:text-white">Semua Dokumen</h3>
         </div>
-        <span id="listCountBadge" class="text-xs font-bold text-slate-600 dark:text-slate-300">0 file</span>
+        <span id="listCountBadge" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 file</span>
       </div>
       <div id="docListContainer" class="space-y-2.5"></div>
     </section>
   </div>
 
-  <!-- ==================== FLOATING BOTTOM NAV CAPSULE (DEAD-CENTER + FAB) ==================== -->
-  <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm lg-nav-capsule rounded-full p-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30">
-    <button type="button" id="navHome" class="w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+  <!-- ==================== FLOATING BOTTOM NAV ==================== -->
+  <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm floating-nav rounded-full p-1.5 flex items-center justify-between z-30">
+    <button type="button" id="navHome" class="flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition">
       <i class="fa-solid fa-house"></i> Beranda
     </button>
     <button type="button" id="navAdd" title="Tambah Dokumen"
-      class="w-12 h-12 rounded-full lg-fab text-[#1e3a5f] dark:text-white flex items-center justify-center text-lg font-bold lg-press transition -my-1.5 justify-self-center">
+      class="mx-2 w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-[#1e3a5f] dark:text-white shadow-md flex items-center justify-center text-lg font-bold transition active:scale-90">
       <i class="fa-solid fa-plus"></i>
     </button>
-    <button type="button" id="navAll" class="w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition">
+    <button type="button" id="navAll" class="flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition">
       <i class="fa-regular fa-folder-open"></i> Semua
     </button>
   </nav>
 
   <!-- ==================== MODAL: TAMBAH / EDIT DOKUMEN ==================== -->
-  <div id="docModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md lg-surface rounded-t-[32px] sm:rounded-[32px] p-5 max-h-[92vh] overflow-y-auto no-scrollbar">
+  <div id="docModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 id="docModalTitle" class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Tambah Dokumen</h3>
-        <button type="button" id="btnCloseDocModal" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
+        <button type="button" id="btnCloseDocModal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
@@ -726,15 +336,15 @@
         <input type="hidden" id="docEditId" />
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Judul Dokumen *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Judul Dokumen *</label>
           <input id="docTitle" type="text" placeholder="Contoh: KTP Iqbal / Kartu Keluarga"
-            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none" />
+            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Kategori *</label>
-            <select id="docCategory" class="lg-input w-full px-3 py-2.5 rounded-2xl text-sm outline-none">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kategori *</label>
+            <select id="docCategory" class="soft-input w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none">
               <option value="identitas">Identitas &amp; Kependudukan</option>
               <option value="keuangan">Keuangan</option>
               <option value="pekerjaan">Pekerjaan</option>
@@ -747,27 +357,27 @@
             </select>
           </div>
           <div id="docOwnerWrap">
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Pemilik</label>
-            <select id="docOwner" class="lg-input w-full px-3 py-2.5 rounded-2xl text-sm outline-none"></select>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Pemilik</label>
+            <select id="docOwner" class="soft-input w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none"></select>
           </div>
         </div>
 
         <!-- Tabs khusus Master -->
-        <div id="masterSourceTabs" class="hidden grid grid-cols-2 gap-1.5 lg-btn-ghost p-1 rounded-2xl">
-          <button type="button" id="tabUpload" class="py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm">Upload / Kamera</button>
-          <button type="button" id="tabLink" class="py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300">Link Google Drive</button>
+        <div id="masterSourceTabs" class="hidden grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <button type="button" id="tabUpload" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm">Upload / Kamera</button>
+          <button type="button" id="tabLink" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400">Link Google Drive</button>
         </div>
 
         <!-- Area Upload Kamera / Galeri (Anggota & Master) -->
         <div id="uploadSourceArea" class="space-y-2.5">
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" id="btnPickCamera"
-              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-400/40 lg-icon-box text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 lg-press transition">
+              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-500/40 bg-[#1e3a5f]/5 dark:bg-sky-500/10 text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 active:scale-95 transition">
               <i class="fa-solid fa-camera text-xl"></i>
               Ambil Foto (Kamera)
             </button>
             <button type="button" id="btnPickGallery"
-              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-400/40 lg-icon-box text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 lg-press transition">
+              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-500/40 bg-[#1e3a5f]/5 dark:bg-sky-500/10 text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 active:scale-95 transition">
               <i class="fa-solid fa-file-arrow-up text-xl"></i>
               Galeri / File Manager
             </button>
@@ -775,20 +385,20 @@
           <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
           <input id="inputGallery" type="file" accept="image/*,application/pdf" class="hidden" />
 
-          <div id="selectedFilePreview" class="hidden rounded-2xl lg-btn-ghost p-2.5 flex items-center gap-3">
+          <div id="selectedFilePreview" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 p-2.5 bg-slate-50 dark:bg-slate-800/60 flex items-center gap-3">
             <img id="previewThumbImg" class="hidden w-12 h-12 rounded-xl object-cover shrink-0" alt="preview" />
             <div id="previewThumbPdf" class="hidden w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
               <i class="fa-solid fa-file-pdf text-xl"></i>
             </div>
             <div class="min-w-0 flex-1">
               <p id="selectedFileName" class="text-xs font-bold truncate"></p>
-              <p id="selectedFileSize" class="text-[11px] text-slate-600 dark:text-slate-300"></p>
+              <p id="selectedFileSize" class="text-[11px] text-slate-500"></p>
             </div>
-            <button type="button" id="btnClearFile" class="text-slate-500 hover:text-red-500 p-1">
+            <button type="button" id="btnClearFile" class="text-slate-400 hover:text-red-500 p-1">
               <i class="fa-solid fa-trash text-xs"></i>
             </button>
           </div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
             <i class="fa-brands fa-google-drive text-emerald-600"></i>
             Otomatis tersimpan ke folder Google Drive Master ArGa.
           </p>
@@ -796,19 +406,19 @@
 
         <!-- Area Link GDrive (Khusus Master) -->
         <div id="linkSourceArea" class="hidden">
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Link Google Drive *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Link Google Drive *</label>
           <input id="docLink" type="url" placeholder="https://drive.google.com/file/d/.../view"
-            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none" />
+            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Catatan (Opsional)</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan (Opsional)</label>
           <textarea id="docNotes" rows="2" placeholder="Nomor dokumen, masa berlaku, dll..."
-            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none"></textarea>
+            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none"></textarea>
         </div>
 
         <button type="submit" id="btnSaveDoc"
-          class="w-full py-3 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition flex items-center justify-center gap-2">
+          class="w-full py-3 rounded-2xl bg-[#1e3a5f] hover:bg-[#152a45] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-cloud-arrow-up"></i>
           <span id="btnSaveDocText">Simpan ke Google Drive</span>
         </button>
@@ -817,45 +427,45 @@
   </div>
 
   <!-- ==================== MODAL: PREVIEW DOKUMEN ==================== -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
-    <div class="w-full max-w-md lg-surface rounded-[30px] overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/40 dark:border-white/10">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
         <div class="min-w-0 pr-2">
           <h3 id="prevTitle" class="text-sm font-extrabold truncate text-[#1e3a5f] dark:text-white">Judul Dokumen</h3>
-          <p id="prevMeta" class="text-[11px] text-slate-600 dark:text-slate-300 truncate"></p>
+          <p id="prevMeta" class="text-[11px] text-slate-500 truncate"></p>
         </div>
-        <button type="button" id="btnClosePreview" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center shrink-0">
+        <button type="button" id="btnClosePreview" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
 
-      <div id="prevContent" class="flex-1 bg-slate-100/80 dark:bg-slate-950/60 flex items-center justify-center min-h-[260px] max-h-[55vh] overflow-auto p-2"></div>
+      <div id="prevContent" class="flex-1 bg-slate-100 dark:bg-slate-950 flex items-center justify-center min-h-[260px] max-h-[55vh] overflow-auto p-2"></div>
 
-      <div id="prevNotesBox" class="hidden px-4 py-2 text-xs text-slate-700 dark:text-slate-200 border-t border-white/40 dark:border-white/10"></div>
+      <div id="prevNotesBox" class="hidden px-4 py-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800"></div>
 
       <!-- Menu Aksi (Berbeda untuk Anggota vs Master) -->
-      <div class="p-3 border-t border-white/40 dark:border-white/10 flex flex-wrap gap-2 justify-between">
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 justify-between">
         <a id="btnPrevDownload" href="#" target="_blank" download
-          class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl lg-btn-emerald text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press transition">
+          class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-download"></i> Download
         </a>
         <button type="button" id="btnPrevEdit"
-          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl lg-btn-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press">
+          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] text-white text-xs font-bold flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-pen"></i> Edit
         </button>
         <button type="button" id="btnPrevDelete"
-          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl lg-btn-danger text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press transition">
+          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-trash"></i> Hapus
         </button>
 
         <!-- Tombol tambahan khusus Master -->
         <div id="masterPreviewActions" class="hidden w-full flex gap-2 pt-1">
           <a id="btnPrevOpenGDrive" href="#" target="_blank"
-            class="flex-1 py-2 px-3 rounded-xl lg-btn-ghost text-xs font-bold flex items-center justify-center gap-1.5">
+            class="flex-1 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
             <i class="fa-brands fa-google-drive text-emerald-600"></i> Buka di GDrive
           </a>
           <button type="button" id="btnPrevCopyLink"
-            class="flex-1 py-2 px-3 rounded-xl lg-btn-ghost text-xs font-bold flex items-center justify-center gap-1.5">
+            class="flex-1 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
             <i class="fa-regular fa-copy"></i> Salin Link
           </button>
         </div>
@@ -864,49 +474,31 @@
   </div>
 
   <!-- ==================== MODAL: PROFIL & KELOLA ANGGOTA ==================== -->
-  <div id="profileModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
-    <div class="w-full max-w-md lg-surface rounded-[30px] max-h-[85dvh] flex flex-col overflow-hidden">
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl max-h-[85dvh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Header Tetap -->
-      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/40 dark:border-white/10 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-[14px] lg-badge text-white flex items-center justify-center">
-            <i class="fa-solid fa-user-shield text-sm"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Menu Profil</h3>
-            <p id="profileRoleBadge" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></p>
-          </div>
+      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Menu Profil</h3>
+          <p id="profileRoleBadge" class="text-xs font-semibold text-slate-500"></p>
         </div>
-        <button type="button" id="btnCloseProfile" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
+        <button type="button" id="btnCloseProfile" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
 
       <!-- Area Isi Bisa Di-scroll -->
-      <div class="flex-1 overflow-y-auto overscroll-contain no-scrollbar p-5 space-y-4">
-        <!-- Tema Tampilan Switcher -->
-        <div class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tema Tampilan</h4>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnThemeLiquid" class="py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press">
-              <i class="fa-solid fa-droplet mr-1"></i> Liquid Glass
-            </button>
-            <button type="button" id="btnThemeClassic" class="py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press">
-              <i class="fa-solid fa-layer-group mr-1"></i> Klasik
-            </button>
-          </div>
-        </div>
-
+      <div class="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
         <!-- Pengaturan Akun Pribadi -->
-        <form id="selfAccountForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Akun Saya</h4>
+        <form id="selfAccountForm" novalidate class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Akun Saya</h4>
           <input id="selfName" type="text" placeholder="Nama Lengkap"
-            class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+            class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
           <input id="selfPassword" type="password" placeholder="Password baru (kosongkan jika tidak diubah)"
-            class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+            class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
           <div class="flex gap-2">
-            <button type="submit" class="flex-1 py-2 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">Simpan Profil</button>
-            <button type="button" id="btnEnableBio" class="px-3 py-2 rounded-xl lg-btn-ghost text-xs font-bold flex items-center gap-1.5 lg-press">
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">Simpan Profil</button>
+            <button type="button" id="btnEnableBio" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center gap-1.5">
               <i class="fa-solid fa-fingerprint"></i> Biometrik
             </button>
           </div>
@@ -915,8 +507,8 @@
         <!-- PANEL KHUSUS MASTER -->
         <div id="masterPanel" class="hidden space-y-4">
           <!-- Kartu Folder Database GDrive -->
-          <div class="p-3.5 rounded-2xl lg-card-emerald space-y-2">
-            <div class="flex items-center justify-between gap-2">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
+            <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i class="fa-brands fa-google-drive text-emerald-600 text-lg"></i>
                 <div>
@@ -925,38 +517,38 @@
                 </div>
               </div>
               <a href="https://drive.google.com/drive/folders/1jKwTdE-ATdT8t603_AiRzkKL6zq2_KJL" target="_blank"
-                class="px-3 py-1.5 rounded-xl lg-btn-emerald text-white text-[11px] font-bold shrink-0 lg-press transition">
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">
                 Buka Folder
               </a>
             </div>
           </div>
 
           <!-- Tambah Anggota -->
-          <form id="addMemberForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tambah Anggota Keluarga</h4>
+          <form id="addMemberForm" novalidate class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tambah Anggota Keluarga</h4>
             <input id="newMemberName" type="text" placeholder="Nama Lengkap *"
-              class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+              class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
             <input id="newMemberEmail" type="email" placeholder="Email Google / Gmail (untuk akses GDrive) *"
-              class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+              class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
             <div class="grid grid-cols-2 gap-2">
               <input id="newMemberUser" type="text" placeholder="Username *"
-                class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+                class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
               <input id="newMemberPass" type="text" placeholder="Password *"
-                class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+                class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">
               + Tambah Anggota
             </button>
           </form>
 
           <!-- Daftar Anggota -->
           <div class="space-y-2">
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Anggota Keluarga</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Daftar Anggota Keluarga</h4>
             <div id="memberListContainer" class="space-y-2"></div>
           </div>
         </div>
 
-        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl lg-btn-danger text-white font-bold text-sm lg-press transition">
+        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 font-bold text-sm">
           <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Logout)
         </button>
       </div>
@@ -964,47 +556,47 @@
   </div>
 
   <!-- ==================== MODAL: EDIT ANGGOTA ==================== -->
-  <div id="editMemberModal" class="hidden fixed inset-0 z-[60] lg-modal-backdrop flex items-center justify-center p-4">
-    <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3">
+  <div id="editMemberModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl space-y-3">
       <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Edit Anggota</h3>
       <form id="editMemberForm" novalidate class="space-y-2.5">
         <input type="hidden" id="editMemberOldUser" />
         <input id="editMemberName" type="text" placeholder="Nama Lengkap"
-          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
         <input id="editMemberEmail" type="email" placeholder="Email Google (Gmail)"
-          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
         <input id="editMemberUser" type="text" placeholder="Username"
-          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
         <input id="editMemberPass" type="text" placeholder="Password baru (kosongkan jika tetap)"
-          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
-        <select id="editMemberRole" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none">
+          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
+        <select id="editMemberRole" class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none">
           <option value="anggota">Anggota</option>
           <option value="master">Master</option>
         </select>
         <div class="flex gap-2 pt-1">
-          <button type="button" id="btnCancelEditMember" class="flex-1 py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">Simpan</button>
+          <button type="button" id="btnCancelEditMember" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ==================== MODAL: KONFIRMASI HAPUS ANGGOTA ==================== -->
-  <div id="deleteMemberModal" class="hidden fixed inset-0 z-[60] lg-modal-backdrop flex items-center justify-center p-4">
-    <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-red-500/20 text-red-600 mx-auto flex items-center justify-center">
+  <div id="deleteMemberModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl space-y-3 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-900/40 text-red-600 mx-auto flex items-center justify-center">
         <i class="fa-solid fa-triangle-exclamation text-xl"></i>
       </div>
-      <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Hapus Anggota Keluarga?</h3>
+      <h3 class="text-base font-extrabold text-slate-800 dark:text-white">Hapus Anggota Keluarga?</h3>
       <p id="deleteMemberDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
       <div class="space-y-2 pt-2">
-        <button type="button" id="btnDelKeepData" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold lg-press">
+        <button type="button" id="btnDelKeepData" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
           Pertahankan Data Dokumen
         </button>
-        <button type="button" id="btnDelAllData" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold lg-press">
+        <button type="button" id="btnDelAllData" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
           Hapus Semua Data User Ini
         </button>
-        <button type="button" id="btnDelCancel" class="w-full py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">
+        <button type="button" id="btnDelCancel" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">
           Batal
         </button>
       </div>
@@ -1012,7 +604,7 @@
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full lg-btn-primary text-white text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-[#1e3a5f] text-white text-xs font-bold shadow-xl"></div>
 
   <script>
     // ==================== KONFIGURASI UTAMA ====================
@@ -1027,7 +619,6 @@
       session: 'arga_session_v3',
       lastActivity: 'arga_last_activity_v3',
       theme: 'arga_theme_v3',
-      uiTheme: 'arga_ui_theme_v3',
       bioUser: 'arga_bio_user_v3',
       bioCredId: 'arga_bio_cred_id_v3'
     };
@@ -1173,7 +764,7 @@
       });
     }
 
-    // ==================== THEME (DARK & UI LIQUID/CLASSIC) ====================
+    // ==================== THEME ====================
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
       localStorage.setItem(KEYS.theme, dark ? 'dark' : 'light');
@@ -1182,23 +773,6 @@
       if (sun && moon) {
         sun.classList.toggle('hidden', dark);
         moon.classList.toggle('hidden', !dark);
-      }
-    }
-
-    function applyUiTheme(theme) {
-      const validTheme = theme === 'classic' ? 'classic' : 'liquid';
-      document.documentElement.setAttribute('data-ui-theme', validTheme);
-      localStorage.setItem(KEYS.uiTheme, validTheme);
-      const bL = document.getElementById('btnThemeLiquid');
-      const bC = document.getElementById('btnThemeClassic');
-      if (bL && bC) {
-        if (validTheme === 'classic') {
-          bC.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press';
-          bL.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press';
-        } else {
-          bL.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press';
-          bC.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press';
-        }
       }
     }
 
@@ -1357,14 +931,14 @@
       if (view === 'home') {
         viewHome.classList.remove('hidden');
         viewList.classList.add('hidden');
-        navHome.className = 'w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition';
-        navAll.className = 'w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition';
+        navHome.className = 'flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition';
+        navAll.className = 'flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition';
         renderCounts();
       } else {
         viewHome.classList.add('hidden');
         viewList.classList.remove('hidden');
-        navAll.className = 'w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition';
-        navHome.className = 'w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition';
+        navAll.className = 'flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition';
+        navHome.className = 'flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition';
         btnBack.classList.toggle('hidden', view !== 'category');
         document.getElementById('listTitle').textContent = view === 'category' ? (CAT_LABELS[category] || 'Dokumen') : 'Semua Dokumen';
         renderDocList();
@@ -1386,7 +960,7 @@
       document.getElementById('listCountBadge').textContent = `${list.length} file`;
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="lg-surface rounded-2xl p-6 text-center text-xs text-slate-600 dark:text-slate-300">Belum ada dokumen di tampilan ini.</div>`;
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">Belum ada dokumen di tampilan ini.</div>`;
         return;
       }
 
@@ -1396,15 +970,15 @@
         const ownerLabel = ownerObj ? ownerObj.name : (d.ownerName || d.owner);
         return `
           <button type="button" data-open-doc="${d.id}"
-            class="w-full lg-surface lg-press rounded-[22px] p-3.5 flex items-center gap-3 text-left">
-            <div class="w-11 h-11 rounded-[14px] lg-icon-box ${isPdf ? 'text-red-500' : 'text-[#1e3a5f] dark:text-sky-300'} flex items-center justify-center shrink-0">
+            class="w-full glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left transition active:scale-[0.99]">
+            <div class="w-11 h-11 rounded-xl ${isPdf ? 'bg-red-100 text-red-600' : 'bg-sky-100 text-[#1e3a5f]'} flex items-center justify-center shrink-0">
               <i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'} text-lg"></i>
             </div>
             <div class="min-w-0 flex-1">
               <p class="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">${d.title}</p>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${ownerLabel}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${ownerLabel}</p>
             </div>
-            <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
           </button>
         `;
       }).join('');
@@ -1509,13 +1083,13 @@
       const areaU = document.getElementById('uploadSourceArea');
       const areaL = document.getElementById('linkSourceArea');
       if (mode === 'upload') {
-        tabU.className = 'py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm';
-        tabL.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300';
+        tabU.className = 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm';
+        tabL.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400';
         areaU.classList.remove('hidden');
         areaL.classList.add('hidden');
       } else {
-        tabL.className = 'py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm';
-        tabU.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300';
+        tabL.className = 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm';
+        tabU.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400';
         areaL.classList.remove('hidden');
         areaU.classList.add('hidden');
       }
@@ -1647,15 +1221,15 @@
         const docCount = state.docs.filter(d => d.owner === u.username).length;
         const isSelfMaster = u.username === 'master';
         return `
-          <div class="p-3 rounded-2xl lg-btn-ghost flex items-center justify-between gap-2">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-extrabold text-[#1e3a5f] dark:text-white truncate">${u.name} <span class="text-[10px] font-semibold opacity-70">(${u.role})</span></p>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${u.email || 'Belum ada email'} &bull; ${docCount} dok</p>
+              <p class="text-xs font-extrabold truncate">${u.name} <span class="text-[10px] font-semibold text-slate-400">(${u.role})</span></p>
+              <p class="text-[11px] text-slate-500 truncate">${u.email || 'Belum ada email'} &bull; ${docCount} dok</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${u.email ? `<button type="button" data-copy-email="${u.email}" title="Salin Email" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press"><i class="fa-regular fa-copy"></i></button>` : ''}
-              <button type="button" data-edit-user="${u.username}" title="Edit Anggota" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press"><i class="fa-solid fa-pen"></i></button>
-              ${!isSelfMaster ? `<button type="button" data-del-user="${u.username}" title="Hapus Anggota" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-red-500 lg-press"><i class="fa-solid fa-trash"></i></button>` : ''}
+            <div class="flex items-center gap-1 shrink-0">
+              ${u.email ? `<button type="button" data-copy-email="${u.email}" title="Salin Email" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-[11px]"><i class="fa-regular fa-copy"></i></button>` : ''}
+              <button type="button" data-edit-user="${u.username}" title="Edit Anggota" class="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-900/40 text-[#1e3a5f] dark:text-sky-300 text-[11px]"><i class="fa-solid fa-pen"></i></button>
+              ${!isSelfMaster ? `<button type="button" data-del-user="${u.username}" title="Hapus Anggota" class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-900/40 text-red-600 text-[11px]"><i class="fa-solid fa-trash"></i></button>` : ''}
             </div>
           </div>
         `;
@@ -1758,20 +1332,9 @@
 
     // ==================== INISIALISASI EVENT ====================
     document.addEventListener('DOMContentLoaded', () => {
-      applyUiTheme(localStorage.getItem(KEYS.uiTheme) || 'liquid');
       loadData();
       syncFromCloud();
       if (localStorage.getItem(KEYS.theme) === 'dark') applyTheme(true);
-
-      // UI Theme Switcher (Liquid Glass / Klasik)
-      document.getElementById('btnThemeLiquid').addEventListener('click', () => {
-        applyUiTheme('liquid');
-        showToast('Tema Liquid Glass diaktifkan');
-      });
-      document.getElementById('btnThemeClassic').addEventListener('click', () => {
-        applyUiTheme('classic');
-        showToast('Tema Klasik diaktifkan');
-      });
 
       // Login events
       document.getElementById('loginForm').addEventListener('submit', handleLogin);
