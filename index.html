@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ArGa - Arsip Keluarga (iOS 26 Liquid Glass v11)</title>
+  <title>ArGa - Arsip Keluarga</title>
   <meta name="theme-color" content="#1e3a5f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ArGa" />
+  <link id="pwaManifest" rel="manifest" />
+  <link id="pwaIcon" rel="icon" type="image/png" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
@@ -243,6 +250,45 @@
       border: 1px solid rgba(255, 255, 255, 0.20);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
+        html[data-ui-theme="liquid"] .lg-btn-emerald {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.85) 0%, rgba(5, 150, 105, 0.92) 100%);
+      backdrop-filter: blur(18px) saturate(1.8);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 10px 24px -6px rgba(5, 150, 105, 0.45),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+    }
+    html[data-ui-theme="liquid"] .lg-btn-emerald:hover { filter: brightness(1.06); }
+
+    html[data-ui-theme="liquid"] .lg-btn-danger {
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.85) 0%, rgba(220, 38, 38, 0.92) 100%);
+      backdrop-filter: blur(18px) saturate(1.8);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 10px 24px -6px rgba(220, 38, 38, 0.45),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+    }
+    html[data-ui-theme="liquid"] .lg-btn-danger:hover { filter: brightness(1.06); }
+
+    html[data-ui-theme="liquid"] .lg-card-emerald {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.10) 100%);
+      backdrop-filter: blur(18px) saturate(1.8);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      box-shadow:
+        0 10px 24px -8px rgba(5, 150, 105, 0.22),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(16, 185, 129, 0.18);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-card-emerald {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 78, 59, 0.35) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
 
     /* Inputs */
     html[data-ui-theme="liquid"] .lg-input {
@@ -374,6 +420,24 @@
       background: rgba(30, 41, 59, 0.78);
       border: 1px solid rgba(100, 116, 139, 0.5);
     }
+        html[data-ui-theme="classic"] .lg-btn-emerald {
+      background: #059669;
+      border: none;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.35);
+    }
+    html[data-ui-theme="classic"] .lg-btn-danger {
+      background: #dc2626;
+      border: none;
+      box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.35);
+    }
+    html[data-ui-theme="classic"] .lg-card-emerald {
+      background: rgba(236, 253, 245, 0.9);
+      border: 1px solid #a7f3d0;
+    }
+    html.dark[data-ui-theme="classic"] .lg-card-emerald {
+      background: rgba(6, 78, 59, 0.35);
+      border: 1px solid #065f46;
+    }
     html[data-ui-theme="classic"] .lg-input {
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid #cbd5e1;
@@ -412,7 +476,7 @@
   </div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="loginScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 lg-modal-backdrop">
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 lg-modal-backdrop">
     <div class="w-full max-w-sm lg-surface rounded-[32px] p-7">
       <div class="lg-layer"></div>
       <div class="flex flex-col items-center text-center mb-6">
@@ -428,7 +492,7 @@
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Username</label>
           <div class="relative">
             <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
-            <input id="loginUsername" type="text" value="master" placeholder="Masukkan username"
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username"
               class="lg-input w-full pl-10 pr-4 py-3 rounded-2xl text-sm outline-none" />
           </div>
         </div>
@@ -436,7 +500,7 @@
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Password</label>
           <div class="relative">
             <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
-            <input id="loginPassword" type="password" value="master" placeholder="Masukkan password"
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"
               class="lg-input w-full pl-10 pr-10 py-3 rounded-2xl text-sm outline-none" />
             <button type="button" id="toggleLoginPass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 z-10">
               <i class="fa-regular fa-eye text-sm"></i>
@@ -446,7 +510,8 @@
 
         <p id="loginError" class="hidden text-xs text-red-600 dark:text-red-300 font-semibold bg-red-500/15 border border-red-400/30 rounded-xl px-3 py-2"></p>
 
-        <button type="submit" class="w-full py-3.5 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition">
+        <button type="submit" id="btnLoginSubmit"
+          class="w-full py-3.5 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition">
           Masuk
         </button>
 
@@ -461,7 +526,7 @@
   </div>
 
   <!-- ==================== MAIN APP ==================== -->
-  <div id="mainApp" class="relative z-10 max-w-md mx-auto min-h-screen px-4 pt-5 pb-32">
+  <div id="mainApp" class="hidden relative z-10 max-w-md mx-auto min-h-screen px-4 pt-5 pb-32">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-3 mb-4">
@@ -494,7 +559,7 @@
     <!-- Greeting + Scope Toggle -->
     <div class="flex items-center justify-between gap-2 mb-5">
       <div class="min-w-0">
-        <p id="greetingTime" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Selamat malam</p>
+        <p id="greetingTime" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Selamat siang</p>
         <h2 id="greetingName" class="text-lg font-extrabold text-[#1e3a5f] dark:text-white tracking-tight truncate uppercase">MASTER ARGA</h2>
       </div>
       <button type="button" id="btnScopeToggle"
@@ -634,7 +699,7 @@
   </div>
 
   <!-- ==================== FLOATING BOTTOM NAV CAPSULE (DEAD-CENTER + FAB) ==================== -->
-  <nav id="bottomNav" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm lg-nav-capsule rounded-full p-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30">
+  <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm lg-nav-capsule rounded-full p-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30">
     <button type="button" id="navHome" class="w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition">
       <i class="fa-solid fa-house"></i> Beranda
     </button>
@@ -649,20 +714,23 @@
 
   <!-- ==================== MODAL: TAMBAH / EDIT DOKUMEN ==================== -->
   <div id="docModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md lg-surface rounded-t-[32px] sm:rounded-[32px] p-5 max-h-[90vh] overflow-y-auto no-scrollbar">
+    <div class="w-full max-w-md lg-surface rounded-t-[32px] sm:rounded-[32px] p-5 max-h-[92vh] overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between mb-4">
         <h3 id="docModalTitle" class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Tambah Dokumen</h3>
         <button type="button" id="btnCloseDocModal" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
+
       <form id="docForm" novalidate class="space-y-3.5">
         <input type="hidden" id="docEditId" />
+
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Judul Dokumen *</label>
           <input id="docTitle" type="text" placeholder="Contoh: KTP Iqbal / Kartu Keluarga"
             class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none" />
         </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Kategori *</label>
@@ -678,19 +746,71 @@
               <option value="lainnya">Lain-Lain</option>
             </select>
           </div>
-          <div>
+          <div id="docOwnerWrap">
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Pemilik</label>
             <select id="docOwner" class="lg-input w-full px-3 py-2.5 rounded-2xl text-sm outline-none"></select>
           </div>
         </div>
+
+        <!-- Tabs khusus Master -->
+        <div id="masterSourceTabs" class="hidden grid grid-cols-2 gap-1.5 lg-btn-ghost p-1 rounded-2xl">
+          <button type="button" id="tabUpload" class="py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm">Upload / Kamera</button>
+          <button type="button" id="tabLink" class="py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300">Link Google Drive</button>
+        </div>
+
+        <!-- Area Upload Kamera / Galeri (Anggota & Master) -->
+        <div id="uploadSourceArea" class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btnPickCamera"
+              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-400/40 lg-icon-box text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 lg-press transition">
+              <i class="fa-solid fa-camera text-xl"></i>
+              Ambil Foto (Kamera)
+            </button>
+            <button type="button" id="btnPickGallery"
+              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-400/40 lg-icon-box text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 lg-press transition">
+              <i class="fa-solid fa-file-arrow-up text-xl"></i>
+              Galeri / File Manager
+            </button>
+          </div>
+          <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="inputGallery" type="file" accept="image/*,application/pdf" class="hidden" />
+
+          <div id="selectedFilePreview" class="hidden rounded-2xl lg-btn-ghost p-2.5 flex items-center gap-3">
+            <img id="previewThumbImg" class="hidden w-12 h-12 rounded-xl object-cover shrink-0" alt="preview" />
+            <div id="previewThumbPdf" class="hidden w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-file-pdf text-xl"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="selectedFileName" class="text-xs font-bold truncate"></p>
+              <p id="selectedFileSize" class="text-[11px] text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <button type="button" id="btnClearFile" class="text-slate-500 hover:text-red-500 p-1">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            <i class="fa-brands fa-google-drive text-emerald-600"></i>
+            Otomatis tersimpan ke folder Google Drive Master ArGa.
+          </p>
+        </div>
+
+        <!-- Area Link GDrive (Khusus Master) -->
+        <div id="linkSourceArea" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Link Google Drive *</label>
+          <input id="docLink" type="url" placeholder="https://drive.google.com/file/d/.../view"
+            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none" />
+        </div>
+
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Catatan (Opsional)</label>
           <textarea id="docNotes" rows="2" placeholder="Nomor dokumen, masa berlaku, dll..."
             class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition flex items-center justify-center gap-2">
+
+        <button type="submit" id="btnSaveDoc"
+          class="w-full py-3 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-cloud-arrow-up"></i>
-          Simpan Dokumen
+          <span id="btnSaveDocText">Simpan ke Google Drive</span>
         </button>
       </form>
     </div>
@@ -698,7 +818,7 @@
 
   <!-- ==================== MODAL: PREVIEW DOKUMEN ==================== -->
   <div id="previewModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
-    <div class="w-full max-w-md lg-surface rounded-[30px] overflow-hidden flex flex-col">
+    <div class="w-full max-w-md lg-surface rounded-[30px] overflow-hidden flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/40 dark:border-white/10">
         <div class="min-w-0 pr-2">
           <h3 id="prevTitle" class="text-sm font-extrabold truncate text-[#1e3a5f] dark:text-white">Judul Dokumen</h3>
@@ -708,22 +828,37 @@
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
-      <div class="p-6 flex flex-col items-center justify-center text-center min-h-[200px] space-y-3">
-        <div id="prevIconBox" class="w-16 h-16 rounded-[20px] lg-icon-box flex items-center justify-center text-[#1e3a5f] dark:text-sky-300">
-          <i class="fa-solid fa-file-shield text-3xl"></i>
+
+      <div id="prevContent" class="flex-1 bg-slate-100/80 dark:bg-slate-950/60 flex items-center justify-center min-h-[260px] max-h-[55vh] overflow-auto p-2"></div>
+
+      <div id="prevNotesBox" class="hidden px-4 py-2 text-xs text-slate-700 dark:text-slate-200 border-t border-white/40 dark:border-white/10"></div>
+
+      <!-- Menu Aksi (Berbeda untuk Anggota vs Master) -->
+      <div class="p-3 border-t border-white/40 dark:border-white/10 flex flex-wrap gap-2 justify-between">
+        <a id="btnPrevDownload" href="#" target="_blank" download
+          class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl lg-btn-emerald text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press transition">
+          <i class="fa-solid fa-download"></i> Download
+        </a>
+        <button type="button" id="btnPrevEdit"
+          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl lg-btn-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press">
+          <i class="fa-solid fa-pen"></i> Edit
+        </button>
+        <button type="button" id="btnPrevDelete"
+          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl lg-btn-danger text-white text-xs font-bold flex items-center justify-center gap-1.5 lg-press transition">
+          <i class="fa-solid fa-trash"></i> Hapus
+        </button>
+
+        <!-- Tombol tambahan khusus Master -->
+        <div id="masterPreviewActions" class="hidden w-full flex gap-2 pt-1">
+          <a id="btnPrevOpenGDrive" href="#" target="_blank"
+            class="flex-1 py-2 px-3 rounded-xl lg-btn-ghost text-xs font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-google-drive text-emerald-600"></i> Buka di GDrive
+          </a>
+          <button type="button" id="btnPrevCopyLink"
+            class="flex-1 py-2 px-3 rounded-xl lg-btn-ghost text-xs font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> Salin Link
+          </button>
         </div>
-        <p id="prevNotes" class="text-xs text-slate-700 dark:text-slate-200 max-w-xs"></p>
-        <span class="text-[11px] px-3 py-1 rounded-full lg-btn-ghost text-slate-600 dark:text-slate-300 font-semibold">
-          Mode Preview • Terhubung Google Drive di versi produksi
-        </span>
-      </div>
-      <div class="p-4 border-t border-white/40 dark:border-white/10 flex gap-2">
-        <button type="button" id="btnPrevEdit" class="flex-1 py-2.5 rounded-2xl lg-btn-ghost text-xs font-bold text-[#1e3a5f] dark:text-white lg-press">
-          <i class="fa-solid fa-pen mr-1"></i> Edit
-        </button>
-        <button type="button" id="btnPrevDelete" class="flex-1 py-2.5 rounded-2xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold lg-press border border-white/30">
-          <i class="fa-solid fa-trash mr-1"></i> Hapus
-        </button>
       </div>
     </div>
   </div>
@@ -731,6 +866,7 @@
   <!-- ==================== MODAL: PROFIL & KELOLA ANGGOTA ==================== -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md lg-surface rounded-[30px] max-h-[85dvh] flex flex-col overflow-hidden">
+      <!-- Header Tetap -->
       <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/40 dark:border-white/10 shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-[14px] lg-badge text-white flex items-center justify-center">
@@ -738,7 +874,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Menu Profil</h3>
-            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Role: Master Admin</p>
+            <p id="profileRoleBadge" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></p>
           </div>
         </div>
         <button type="button" id="btnCloseProfile" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
@@ -746,7 +882,8 @@
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+      <!-- Area Isi Bisa Di-scroll -->
+      <div class="flex-1 overflow-y-auto overscroll-contain no-scrollbar p-5 space-y-4">
         <!-- Tema Tampilan Switcher -->
         <div class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
           <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tema Tampilan</h4>
@@ -760,33 +897,67 @@
           </div>
         </div>
 
-        <!-- Akun Saya -->
-        <div class="p-4 rounded-2xl lg-btn-ghost space-y-1">
+        <!-- Pengaturan Akun Pribadi -->
+        <form id="selfAccountForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
           <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Akun Saya</h4>
-          <p class="text-sm font-extrabold text-[#1e3a5f] dark:text-white">MASTER ARGA (@master)</p>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Akses penuh ke seluruh arsip keluarga.</p>
-        </div>
-
-        <!-- Tambah Anggota -->
-        <form id="addMemberForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tambah Anggota Keluarga</h4>
-          <input id="newMemberName" type="text" placeholder="Nama Lengkap *"
-            class="lg-input w-full px-3 py-2 rounded-xl text-xs outline-none" />
-          <input id="newMemberEmail" type="email" placeholder="Email Gmail (untuk akses GDrive)"
-            class="lg-input w-full px-3 py-2 rounded-xl text-xs outline-none" />
-          <button type="submit" class="w-full py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">
-            + Tambah Anggota
-          </button>
+          <input id="selfName" type="text" placeholder="Nama Lengkap"
+            class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+          <input id="selfPassword" type="password" placeholder="Password baru (kosongkan jika tidak diubah)"
+            class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 py-2 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">Simpan Profil</button>
+            <button type="button" id="btnEnableBio" class="px-3 py-2 rounded-xl lg-btn-ghost text-xs font-bold flex items-center gap-1.5 lg-press">
+              <i class="fa-solid fa-fingerprint"></i> Biometrik
+            </button>
+          </div>
         </form>
 
-        <!-- Daftar Anggota -->
-        <div class="space-y-2">
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Anggota Keluarga</h4>
-          <div id="memberListContainer" class="space-y-2"></div>
+        <!-- PANEL KHUSUS MASTER -->
+        <div id="masterPanel" class="hidden space-y-4">
+          <!-- Kartu Folder Database GDrive -->
+          <div class="p-3.5 rounded-2xl lg-card-emerald space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-brands fa-google-drive text-emerald-600 text-lg"></i>
+                <div>
+                  <p class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">Database Google Drive</p>
+                  <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Terhubung otomatis &bull; Restricted</p>
+                </div>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1jKwTdE-ATdT8t603_AiRzkKL6zq2_KJL" target="_blank"
+                class="px-3 py-1.5 rounded-xl lg-btn-emerald text-white text-[11px] font-bold shrink-0 lg-press transition">
+                Buka Folder
+              </a>
+            </div>
+          </div>
+
+          <!-- Tambah Anggota -->
+          <form id="addMemberForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tambah Anggota Keluarga</h4>
+            <input id="newMemberName" type="text" placeholder="Nama Lengkap *"
+              class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+            <input id="newMemberEmail" type="email" placeholder="Email Google / Gmail (untuk akses GDrive) *"
+              class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newMemberUser" type="text" placeholder="Username *"
+                class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+              <input id="newMemberPass" type="text" placeholder="Password *"
+                class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">
+              + Tambah Anggota
+            </button>
+          </form>
+
+          <!-- Daftar Anggota -->
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Anggota Keluarga</h4>
+            <div id="memberListContainer" class="space-y-2"></div>
+          </div>
         </div>
 
-        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl bg-red-600/85 hover:bg-red-600 text-white font-bold text-sm lg-press border border-white/30">
-          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Lihat Login Screen)
+        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl lg-btn-danger text-white font-bold text-sm lg-press transition">
+          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Logout)
         </button>
       </div>
     </div>
@@ -797,12 +968,18 @@
     <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3">
       <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Edit Anggota</h3>
       <form id="editMemberForm" novalidate class="space-y-2.5">
-        <input type="hidden" id="editMemberUsername" />
-        <input id="editMemberName" type="text" placeholder="Nama Lengkap" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
-        <input id="editMemberEmail" type="email" placeholder="Email Gmail" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <input type="hidden" id="editMemberOldUser" />
+        <input id="editMemberName" type="text" placeholder="Nama Lengkap"
+          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <input id="editMemberEmail" type="email" placeholder="Email Google (Gmail)"
+          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <input id="editMemberUser" type="text" placeholder="Username"
+          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <input id="editMemberPass" type="text" placeholder="Password baru (kosongkan jika tetap)"
+          class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
         <select id="editMemberRole" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none">
-          <option value="Anggota">Anggota</option>
-          <option value="Master">Master</option>
+          <option value="anggota">Anggota</option>
+          <option value="master">Master</option>
         </select>
         <div class="flex gap-2 pt-1">
           <button type="button" id="btnCancelEditMember" class="flex-1 py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">Batal</button>
@@ -812,7 +989,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: HAPUS ANGGOTA ==================== -->
+  <!-- ==================== MODAL: KONFIRMASI HAPUS ANGGOTA ==================== -->
   <div id="deleteMemberModal" class="hidden fixed inset-0 z-[60] lg-modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3 text-center">
       <div class="w-12 h-12 rounded-2xl bg-red-500/20 text-red-600 mx-auto flex items-center justify-center">
@@ -820,9 +997,16 @@
       </div>
       <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Hapus Anggota Keluarga?</h3>
       <p id="deleteMemberDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-      <div class="flex gap-2 pt-2">
-        <button type="button" id="btnCancelDeleteMember" class="flex-1 py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">Batal</button>
-        <button type="button" id="btnConfirmDeleteMember" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold lg-press">Hapus</button>
+      <div class="space-y-2 pt-2">
+        <button type="button" id="btnDelKeepData" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold lg-press">
+          Pertahankan Data Dokumen
+        </button>
+        <button type="button" id="btnDelAllData" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold lg-press">
+          Hapus Semua Data User Ini
+        </button>
+        <button type="button" id="btnDelCancel" class="w-full py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">
+          Batal
+        </button>
       </div>
     </div>
   </div>
@@ -831,6 +1015,23 @@
   <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full lg-btn-primary text-white text-xs font-bold shadow-xl"></div>
 
   <script>
+    // ==================== KONFIGURASI UTAMA ====================
+    const GDRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1jKwTdE-ATdT8t603_AiRzkKL6zq2_KJL';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz4LlfXSiRM2QHc7a0ZEkFyPl7cwW42do5fii-vgX5ukErR2CtNDPk3xNQAv_ePE5WWlw/exec';
+
+    const SESSION_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit (ubah angka 5 sesuai kebutuhan)
+
+    const KEYS = {
+      users: 'arga_users_v3',
+      docs: 'arga_docs_v3',
+      session: 'arga_session_v3',
+      lastActivity: 'arga_last_activity_v3',
+      theme: 'arga_theme_v3',
+      uiTheme: 'arga_ui_theme_v3',
+      bioUser: 'arga_bio_user_v3',
+      bioCredId: 'arga_bio_cred_id_v3'
+    };
+
     const CAT_LABELS = {
       identitas: 'Identitas & Kependudukan',
       keuangan: 'Keuangan',
@@ -843,50 +1044,151 @@
       lainnya: 'Lain-Lain'
     };
 
-    const state = {
-      members: [
-        { username: 'master', name: 'MASTER ARGA', email: 'iqbal.septiana@gmail.com', role: 'Master' },
-        { username: 'anggota1', name: 'ANGGOTA 1', email: 'keluarga.arga@gmail.com', role: 'Anggota' }
-      ],
-      docs: [
-        { id: 'd1', title: 'e-KTP Iqbal Septiana', category: 'identitas', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Berlaku seumur hidup.' },
-        { id: 'd2', title: 'Kartu Keluarga (KK) 2026', category: 'identitas', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Scan asli PDF.' },
-        { id: 'd3', title: 'Akta Kelahiran Anak', category: 'identitas', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'application/pdf', notes: 'Arsip penting kependudukan.' },
-        { id: 'd4', title: 'NPWP Pribadi', category: 'keuangan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Foto kartu NPWP.' },
-        { id: 'd5', title: 'Buku Tabungan BCA', category: 'keuangan', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Halaman depan rekening.' },
-        { id: 'd6', title: 'Kontrak Kerja Terbaru', category: 'pekerjaan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Salinan digital.' },
-        { id: 'd7', title: 'Ijazah S1 & Transkrip', category: 'pendidikan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sudah dilegalisir.' },
-        { id: 'd8', title: 'Kartu BPJS Kesehatan', category: 'kesehatan', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Keluarga aktif.' },
-        { id: 'd9', title: 'STNK Mobil Keluarga', category: 'transportasi', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Pajak berlaku s/d Nov.' },
-        { id: 'd10', title: 'Sertifikat Pelatihan Cloud', category: 'sertifikat', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sertifikasi profesional.' },
-        { id: 'd11', title: 'SHM Rumah Utama', category: 'properti', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sertifikat hak milik.' },
-        { id: 'd12', title: 'Catatan Garansi TV & AC', category: 'lainnya', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Nota pembelian rumah.' }
-      ],
-      scope: 'family',
-      activeView: 'home',
+    let state = {
+      users: [],
+      docs: [],
+      currentUser: null,
+      scope: 'family', // 'personal' | 'family'
+      activeView: 'home', // 'home' | 'all' | 'category'
       activeCategory: null,
+      pendingFile: null, // { dataUrl, mimeType, fileName, size }
+      masterInputMode: 'upload', // 'upload' | 'link'
       previewDocId: null,
-      pendingDeleteMember: null
+      deleteMemberUsername: null,
+      cloudSynced: false
     };
 
+    // ==================== HELPER ====================
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
+    function loadData() {
+      try {
+        state.users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
+        if (!Array.isArray(state.users)) state.users = [];
+      } catch { state.users = []; }
+
+      // Pastikan akun master selalu ada di lokal saja (JANGAN panggil syncToCloud di sini!)
+      if (!state.users.some(u => u.username.toLowerCase() === 'master')) {
+        state.users.unshift({
+          username: 'master',
+          password: 'master',
+          name: 'MASTER ARGA',
+          email: '',
+          role: 'master'
+        });
+        localStorage.setItem(KEYS.users, JSON.stringify(state.users));
+      }
+
+      try {
+        state.docs = JSON.parse(localStorage.getItem(KEYS.docs) || '[]');
+        if (!Array.isArray(state.docs)) state.docs = [];
+      } catch { state.docs = []; }
+    }
+
+    // Simpan lokal sebagai cache + otomatis kirim ke Google Drive HANYA jika cloud sudah tersinkron
+    async function syncToCloud() {
+      if (!state.cloudSynced) {
+        console.warn('Sync dibatalkan: menunggu data cloud selesai dimuat agar tidak menimpa data lama.');
+        return;
+      }
+      try {
+        await fetch(DEFAULT_GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveDb',
+            users: state.users,
+            docs: state.docs
+          })
+        });
+      } catch (err) {
+        console.warn('Gagal sinkron ke cloud:', err);
+      }
+    }
+
+    async function syncFromCloud() {
+      try {
+        const res = await fetch(DEFAULT_GAS_URL + '?t=' + Date.now());
+        const data = await res.json();
+        if (Array.isArray(data.users) && data.users.length > 0) {
+          state.users = data.users;
+          localStorage.setItem(KEYS.users, JSON.stringify(state.users));
+        }
+        if (Array.isArray(data.docs)) {
+          state.docs = data.docs;
+          localStorage.setItem(KEYS.docs, JSON.stringify(state.docs));
+        }
+        // Tandai bahwa data terbaru dari Google Drive sudah berhasil dimuat
+        state.cloudSynced = true;
+        if (state.currentUser) {
+          const updatedMe = state.users.find(u => u.username === state.currentUser.username);
+          if (updatedMe) state.currentUser = updatedMe;
+          if (state.activeView === 'home') renderCounts();
+          else renderDocList();
+        }
+      } catch (err) {
+        console.warn('Menggunakan cache lokal sementara:', err);
+      }
+    }
+
+    function saveUsers() {
+      localStorage.setItem(KEYS.users, JSON.stringify(state.users));
+      syncToCloud();
+    }
+
+    function saveDocs() {
+      localStorage.setItem(KEYS.docs, JSON.stringify(state.docs));
+      syncToCloud();
+    }
+
+    function extractDriveId(url) {
+      if (!url) return null;
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : null;
+    }
+
+    function formatGreeting() {
+      const h = new Date().getHours();
+      if (h < 11) return 'Selamat pagi';
+      if (h < 15) return 'Selamat siang';
+      if (h < 18) return 'Selamat sore';
+      return 'Selamat malam';
+    }
+
+    function getFilteredDocs() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      return state.docs.filter(d => {
+        if (state.scope === 'personal' && d.owner !== state.currentUser.username) return false;
+        if (state.activeView === 'category' && state.activeCategory && d.category !== state.activeCategory) return false;
+        if (q) {
+          const hay = `${d.title} ${d.notes || ''} ${CAT_LABELS[d.category] || ''} ${d.ownerName || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // ==================== THEME (DARK & UI LIQUID/CLASSIC) ====================
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
-      document.getElementById('themeIconSun').classList.toggle('hidden', dark);
-      document.getElementById('themeIconMoon').classList.toggle('hidden', !dark);
+      localStorage.setItem(KEYS.theme, dark ? 'dark' : 'light');
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', dark);
+        moon.classList.toggle('hidden', !dark);
+      }
     }
 
     function applyUiTheme(theme) {
       const validTheme = theme === 'classic' ? 'classic' : 'liquid';
       document.documentElement.setAttribute('data-ui-theme', validTheme);
-      localStorage.setItem('arga_ui_theme_v3', validTheme);
+      localStorage.setItem(KEYS.uiTheme, validTheme);
       const bL = document.getElementById('btnThemeLiquid');
       const bC = document.getElementById('btnThemeClassic');
       if (bL && bC) {
@@ -900,6 +1202,136 @@
       }
     }
 
+    // ==================== ACTIVE SESSION & AUTO LOGOUT ====================
+    let _activityTimer = null;
+
+    function updateLastActivity() {
+      if (!state.currentUser) return;
+      localStorage.setItem(KEYS.lastActivity, String(Date.now()));
+    }
+
+    function checkSessionTimeout() {
+      if (!state.currentUser) return false;
+      const last = Number(localStorage.getItem(KEYS.lastActivity) || '0');
+      if (last && Date.now() - last > SESSION_TIMEOUT_MS) {
+        logout(true);
+        return true;
+      }
+      return false;
+    }
+
+    function startActivityWatcher() {
+      stopActivityWatcher();
+      updateLastActivity();
+      _activityTimer = setInterval(checkSessionTimeout, 15000); // cek tiap 15 detik
+    }
+
+    function stopActivityWatcher() {
+      if (_activityTimer) {
+        clearInterval(_activityTimer);
+        _activityTimer = null;
+      }
+    }
+
+    // ==================== LOGIN / LOGOUT ====================
+    function enterApp(user) {
+      state.currentUser = user;
+      localStorage.setItem(KEYS.session, user.username);
+      startActivityWatcher();
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('greetingTime').textContent = formatGreeting();
+      document.getElementById('greetingName').textContent = user.name;
+      state.scope = 'family';
+      updateScopeUI();
+      setView('home');
+    }
+
+    function handleLogin(e) {
+      if (e) e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const p = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError');
+      err.classList.add('hidden');
+
+      const found = state.users.find(acc => acc.username.toLowerCase() === u && acc.password === p);
+      if (!found) {
+        err.textContent = 'Username atau password salah.';
+        err.classList.remove('hidden');
+        return;
+      }
+      enterApp(found);
+    }
+
+    function bufferToBase64url(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let str = '';
+      for (const b of bytes) str += String.fromCharCode(b);
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64urlToBuffer(base64url) {
+      const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+      const str = atob(base64 + pad);
+      const bytes = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function handleFingerprintLogin() {
+      const savedUser = localStorage.getItem(KEYS.bioUser);
+      const savedCredId = localStorage.getItem(KEYS.bioCredId);
+      if (!savedUser || !savedCredId) {
+        showToast('Aktifkan Biometrik terlebih dahulu di Menu Profil setelah login.');
+        return;
+      }
+      const user = state.users.find(u => u.username === savedUser);
+      if (!user) return showToast('Akun biometrik tidak ditemukan.');
+
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        showToast('Browser tidak mendukung WebAuthn.');
+        return;
+      }
+
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              id: base64urlToBuffer(savedCredId),
+              type: 'public-key'
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        if (assertion) {
+          enterApp(user);
+          showToast('Login sidik jari berhasil!');
+        }
+      } catch (err) {
+        showToast('Verifikasi sidik jari gagal atau dibatalkan.');
+      }
+    }
+
+    function logout(isTimeout = false) {
+      stopActivityWatcher();
+      localStorage.removeItem(KEYS.session);
+      localStorage.removeItem(KEYS.lastActivity);
+      state.currentUser = null;
+      document.getElementById('profileModal').classList.add('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      if (isTimeout) showToast('Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.');
+    }
+
+    // ==================== SCOPE & VIEW RENDER ====================
     function updateScopeUI() {
       const icon = document.getElementById('scopeIcon');
       const label = document.getElementById('scopeLabel');
@@ -910,112 +1342,6 @@
         icon.className = 'fa-solid fa-users text-sm';
         label.textContent = 'Keluarga';
       }
-    }
-
-    function renderCounts() {
-      const baseDocs = state.docs.filter(d => state.scope === 'family' || d.owner === 'master');
-      Object.keys(CAT_LABELS).forEach(cat => {
-        const cnt = baseDocs.filter(d => d.category === cat).length;
-        const el = document.getElementById(`count-${cat}`);
-        if (el) el.textContent = `${cnt} dokumen`;
-      });
-    }
-
-    function renderDocList() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const list = state.docs.filter(d => {
-        if (state.scope === 'personal' && d.owner !== 'master') return false;
-        if (state.activeView === 'category' && state.activeCategory && d.category !== state.activeCategory) return false;
-        if (q) {
-          const hay = `${d.title} ${d.notes || ''} ${CAT_LABELS[d.category] || ''} ${d.ownerName || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const container = document.getElementById('docListContainer');
-      document.getElementById('listCountBadge').textContent = `${list.length} file`;
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="lg-surface rounded-2xl p-6 text-center text-xs text-slate-600 dark:text-slate-300">Belum ada dokumen di tampilan ini.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(d => {
-        const isPdf = (d.mimeType || '').includes('pdf');
-        return `
-          <button type="button" data-open-doc="${d.id}"
-            class="w-full lg-surface lg-press rounded-[22px] p-3.5 flex items-center gap-3 text-left">
-            <div class="w-11 h-11 rounded-[14px] lg-icon-box ${isPdf ? 'text-red-500' : 'text-[#1e3a5f] dark:text-sky-300'} flex items-center justify-center shrink-0">
-              <i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'} text-lg"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">${d.title}</p>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${d.ownerName}</p>
-            </div>
-            <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
-          </button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('[data-open-doc]').forEach(btn => {
-        btn.addEventListener('click', () => openPreviewModal(btn.dataset.openDoc));
-      });
-    }
-
-    function renderMembers() {
-      const c = document.getElementById('memberListContainer');
-      c.innerHTML = state.members.map(m => `
-        <div class="p-3 rounded-2xl lg-btn-ghost flex items-center justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-extrabold text-[#1e3a5f] dark:text-white truncate">${m.name} <span class="text-[10px] font-semibold opacity-70">(${m.role})</span></p>
-            <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${m.email || 'Belum ada email'}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-edit-member="${m.username}" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press">
-              <i class="fa-solid fa-pen"></i>
-            </button>
-            ${m.username !== 'master' ? `
-              <button type="button" data-del-member="${m.username}" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-red-500 lg-press">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-
-      c.querySelectorAll('[data-edit-member]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const m = state.members.find(x => x.username === btn.dataset.editMember);
-          if (!m) return;
-          document.getElementById('editMemberUsername').value = m.username;
-          document.getElementById('editMemberName').value = m.name;
-          document.getElementById('editMemberEmail').value = m.email || '';
-          document.getElementById('editMemberRole').value = m.role;
-          document.getElementById('editMemberModal').classList.remove('hidden');
-        });
-      });
-      c.querySelectorAll('[data-del-member]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const m = state.members.find(x => x.username === btn.dataset.delMember);
-          if (!m) return;
-          state.pendingDeleteMember = m.username;
-          document.getElementById('deleteMemberDesc').textContent = `Apakah Anda yakin ingin menghapus anggota "${m.name}"?`;
-          document.getElementById('deleteMemberModal').classList.remove('hidden');
-        });
-      });
-    }
-
-    function openDocModal(editDoc = null) {
-      document.getElementById('docModalTitle').textContent = editDoc ? 'Edit Dokumen' : 'Tambah Dokumen';
-      document.getElementById('docEditId').value = editDoc ? editDoc.id : '';
-      document.getElementById('docTitle').value = editDoc ? editDoc.title : '';
-      document.getElementById('docCategory').value = editDoc ? editDoc.category : (state.activeCategory || 'identitas');
-      document.getElementById('docNotes').value = editDoc ? (editDoc.notes || '') : '';
-      const sel = document.getElementById('docOwner');
-      sel.innerHTML = state.members.map(m => `<option value="${m.username}">${m.name}</option>`).join('');
-      sel.value = editDoc ? editDoc.owner : 'master';
-      document.getElementById('docModal').classList.remove('hidden');
     }
 
     function setView(view, category = null) {
@@ -1045,23 +1371,399 @@
       }
     }
 
+    function renderCounts() {
+      const baseDocs = state.docs.filter(d => state.scope === 'family' || d.owner === state.currentUser.username);
+      Object.keys(CAT_LABELS).forEach(cat => {
+        const cnt = baseDocs.filter(d => d.category === cat).length;
+        const el = document.getElementById(`count-${cat}`);
+        if (el) el.textContent = `${cnt} dokumen`;
+      });
+    }
+
+    function renderDocList() {
+      const list = getFilteredDocs();
+      const container = document.getElementById('docListContainer');
+      document.getElementById('listCountBadge').textContent = `${list.length} file`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="lg-surface rounded-2xl p-6 text-center text-xs text-slate-600 dark:text-slate-300">Belum ada dokumen di tampilan ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(d => {
+        const isPdf = (d.mimeType || '').includes('pdf');
+        const ownerObj = state.users.find(u => u.username === d.owner);
+        const ownerLabel = ownerObj ? ownerObj.name : (d.ownerName || d.owner);
+        return `
+          <button type="button" data-open-doc="${d.id}"
+            class="w-full lg-surface lg-press rounded-[22px] p-3.5 flex items-center gap-3 text-left">
+            <div class="w-11 h-11 rounded-[14px] lg-icon-box ${isPdf ? 'text-red-500' : 'text-[#1e3a5f] dark:text-sky-300'} flex items-center justify-center shrink-0">
+              <i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'} text-lg"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">${d.title}</p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${ownerLabel}</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-open-doc]').forEach(btn => {
+        btn.addEventListener('click', () => openPreviewModal(btn.dataset.openDoc));
+      });
+    }
+
+    // ==================== UPLOAD & KOMPRESI ====================
+    function handleFileSelected(file) {
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const previewBox = document.getElementById('selectedFilePreview');
+        const thumbImg = document.getElementById('previewThumbImg');
+        const thumbPdf = document.getElementById('previewThumbPdf');
+        document.getElementById('selectedFileName').textContent = file.name;
+        document.getElementById('selectedFileSize').textContent = `${(file.size / 1024).toFixed(0)} KB`;
+        previewBox.classList.remove('hidden');
+
+        if (isPdf) {
+          thumbImg.classList.add('hidden');
+          thumbPdf.classList.remove('hidden');
+          state.pendingFile = { dataUrl: reader.result, mimeType: 'application/pdf', fileName: file.name };
+        } else {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 1400;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.82);
+            thumbImg.src = compressed;
+            thumbImg.classList.remove('hidden');
+            thumbPdf.classList.add('hidden');
+            state.pendingFile = { dataUrl: compressed, mimeType: 'image/jpeg', fileName: file.name.replace(/\.[^.]+$/, '.jpg') };
+          };
+          img.src = reader.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPendingFile() {
+      state.pendingFile = null;
+      document.getElementById('selectedFilePreview').classList.add('hidden');
+      document.getElementById('inputCamera').value = '';
+      document.getElementById('inputGallery').value = '';
+    }
+
+    async function uploadToGDrive(fileObj) {
+      const resp = await fetch(DEFAULT_GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          fileData: fileObj.dataUrl,
+          mimeType: fileObj.mimeType,
+          fileName: fileObj.fileName
+        })
+      });
+      const json = await resp.json();
+      if (json.status !== 'success' || !json.url) {
+        throw new Error(json.message || 'Gagal upload ke Google Drive.');
+      }
+      return json;
+    }
+
+    // ==================== MODAL TAMBAH / EDIT DOKUMEN ====================
+    function openDocModal(editDoc = null) {
+      const isMaster = state.currentUser.role === 'master';
+      document.getElementById('docModalTitle').textContent = editDoc ? 'Edit Dokumen' : 'Tambah Dokumen';
+      document.getElementById('docEditId').value = editDoc ? editDoc.id : '';
+      document.getElementById('docTitle').value = editDoc ? editDoc.title : '';
+      document.getElementById('docCategory').value = editDoc ? editDoc.category : (state.activeCategory || 'identitas');
+      document.getElementById('docNotes').value = editDoc ? (editDoc.notes || '') : '';
+      document.getElementById('docLink').value = editDoc ? (editDoc.link || '') : '';
+      clearPendingFile();
+
+      const ownerWrap = document.getElementById('docOwnerWrap');
+      const ownerSel = document.getElementById('docOwner');
+      if (isMaster) {
+        ownerWrap.classList.remove('hidden');
+        ownerSel.innerHTML = state.users.map(u => `<option value="${u.username}">${u.name}</option>`).join('');
+        ownerSel.value = editDoc ? editDoc.owner : state.currentUser.username;
+        document.getElementById('masterSourceTabs').classList.remove('hidden');
+        setMasterInputMode('upload');
+      } else {
+        ownerWrap.classList.add('hidden');
+        document.getElementById('masterSourceTabs').classList.add('hidden');
+        setMasterInputMode('upload');
+      }
+      document.getElementById('docModal').classList.remove('hidden');
+    }
+
+    function setMasterInputMode(mode) {
+      state.masterInputMode = mode;
+      const tabU = document.getElementById('tabUpload');
+      const tabL = document.getElementById('tabLink');
+      const areaU = document.getElementById('uploadSourceArea');
+      const areaL = document.getElementById('linkSourceArea');
+      if (mode === 'upload') {
+        tabU.className = 'py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm';
+        tabL.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300';
+        areaU.classList.remove('hidden');
+        areaL.classList.add('hidden');
+      } else {
+        tabL.className = 'py-2 rounded-xl text-xs font-bold lg-btn-primary text-white shadow-sm';
+        tabU.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300';
+        areaL.classList.remove('hidden');
+        areaU.classList.add('hidden');
+      }
+    }
+
+    async function saveDocument(e) {
+      if (e) e.preventDefault();
+      const editId = document.getElementById('docEditId').value;
+      const title = document.getElementById('docTitle').value.trim();
+      const category = document.getElementById('docCategory').value;
+      const notes = document.getElementById('docNotes').value.trim();
+      const isMaster = state.currentUser.role === 'master';
+      const owner = isMaster ? document.getElementById('docOwner').value : state.currentUser.username;
+      const ownerObj = state.users.find(u => u.username === owner);
+
+      if (!title) return showToast('Judul dokumen wajib diisi.');
+
+      const btn = document.getElementById('btnSaveDoc');
+      const btnText = document.getElementById('btnSaveDocText');
+      btn.disabled = true;
+
+      try {
+        let finalLink = document.getElementById('docLink').value.trim();
+        let mimeType = 'image/jpeg';
+        let existing = editId ? state.docs.find(d => d.id === editId) : null;
+
+        if (state.masterInputMode === 'upload') {
+          if (state.pendingFile) {
+            btnText.textContent = 'Mengupload ke Google Drive...';
+            const res = await uploadToGDrive(state.pendingFile);
+            finalLink = res.url;
+            mimeType = state.pendingFile.mimeType;
+          } else if (existing) {
+            finalLink = existing.link;
+            mimeType = existing.mimeType || 'image/jpeg';
+          } else {
+            btn.disabled = false;
+            btnText.textContent = 'Simpan ke Google Drive';
+            return showToast('Pilih foto atau file terlebih dahulu.');
+          }
+        } else {
+          if (!finalLink) {
+            btn.disabled = false;
+            btnText.textContent = 'Simpan ke Google Drive';
+            return showToast('Masukkan link Google Drive.');
+          }
+        }
+
+        if (existing) {
+          existing.title = title;
+          existing.category = category;
+          existing.notes = notes;
+          existing.owner = owner;
+          existing.ownerName = ownerObj ? ownerObj.name : owner;
+          existing.link = finalLink;
+          existing.mimeType = mimeType;
+          existing.updatedAt = new Date().toISOString();
+          showToast('Dokumen berhasil diperbarui!');
+        } else {
+          state.docs.unshift({
+            id: 'doc_' + Date.now(),
+            title,
+            category,
+            notes,
+            owner,
+            ownerName: ownerObj ? ownerObj.name : owner,
+            link: finalLink,
+            mimeType,
+            createdAt: new Date().toISOString()
+          });
+          showToast('Dokumen tersimpan di Google Drive!');
+        }
+
+        saveDocs();
+        document.getElementById('docModal').classList.add('hidden');
+        if (state.activeView === 'home') renderCounts();
+        else renderDocList();
+      } catch (err) {
+        showToast('Gagal upload: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Simpan ke Google Drive';
+      }
+    }
+
+    // ==================== MODAL PREVIEW ====================
     function openPreviewModal(docId) {
       const doc = state.docs.find(d => d.id === docId);
       if (!doc) return;
       state.previewDocId = docId;
+
+      const isMaster = state.currentUser.role === 'master';
+      const driveId = extractDriveId(doc.link);
+      const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : doc.link;
+      const downloadUrl = driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : doc.link;
+
       document.getElementById('prevTitle').textContent = doc.title;
-      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} • ${doc.ownerName}`;
-      document.getElementById('prevNotes').textContent = doc.notes || 'Tidak ada catatan tambahan.';
-      const isPdf = (doc.mimeType || '').includes('pdf');
-      document.getElementById('prevIconBox').innerHTML = `<i class="fa-solid ${isPdf ? 'fa-file-pdf text-red-500' : 'fa-image text-[#1e3a5f] dark:text-sky-300'} text-3xl"></i>`;
+      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} \u2022 ${doc.ownerName || doc.owner}`;
+      document.getElementById('prevContent').innerHTML = `<iframe src="${previewUrl}" class="w-full h-[360px] rounded-xl border-0 bg-white" allow="autoplay"></iframe>`;
+
+      const notesBox = document.getElementById('prevNotesBox');
+      if (doc.notes) {
+        notesBox.textContent = doc.notes;
+        notesBox.classList.remove('hidden');
+      } else {
+        notesBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrevDownload').href = downloadUrl;
+      document.getElementById('btnPrevOpenGDrive').href = doc.link;
+      document.getElementById('masterPreviewActions').classList.toggle('hidden', !isMaster);
       document.getElementById('previewModal').classList.remove('hidden');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      applyUiTheme(localStorage.getItem('arga_ui_theme_v3') || 'liquid');
-      renderCounts();
-      renderMembers();
+    // ==================== PROFIL & ANGGOTA ====================
+    function openProfileModal() {
+      const u = state.currentUser;
+      document.getElementById('profileRoleBadge').textContent = `Role: ${u.role === 'master' ? 'Master Admin' : 'Anggota Keluarga'}`;
+      document.getElementById('selfName').value = u.name;
+      document.getElementById('selfPassword').value = '';
+      document.getElementById('masterPanel').classList.toggle('hidden', u.role !== 'master');
+      if (u.role === 'master') renderMemberList();
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
 
+    function renderMemberList() {
+      const c = document.getElementById('memberListContainer');
+      c.innerHTML = state.users.map(u => {
+        const docCount = state.docs.filter(d => d.owner === u.username).length;
+        const isSelfMaster = u.username === 'master';
+        return `
+          <div class="p-3 rounded-2xl lg-btn-ghost flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-[#1e3a5f] dark:text-white truncate">${u.name} <span class="text-[10px] font-semibold opacity-70">(${u.role})</span></p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${u.email || 'Belum ada email'} &bull; ${docCount} dok</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${u.email ? `<button type="button" data-copy-email="${u.email}" title="Salin Email" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press"><i class="fa-regular fa-copy"></i></button>` : ''}
+              <button type="button" data-edit-user="${u.username}" title="Edit Anggota" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press"><i class="fa-solid fa-pen"></i></button>
+              ${!isSelfMaster ? `<button type="button" data-del-user="${u.username}" title="Hapus Anggota" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-red-500 lg-press"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      c.querySelectorAll('[data-copy-email]').forEach(b => {
+        b.addEventListener('click', () => {
+          navigator.clipboard?.writeText(b.dataset.copyEmail);
+          showToast('Email disalin! Tambahkan di Manage Access GDrive.');
+        });
+      });
+      c.querySelectorAll('[data-edit-user]').forEach(b => {
+        b.addEventListener('click', () => openEditMemberModal(b.dataset.editUser));
+      });
+      c.querySelectorAll('[data-del-user]').forEach(b => {
+        b.addEventListener('click', () => openDeleteMemberModal(b.dataset.delUser));
+      });
+    }
+
+    function openEditMemberModal(username) {
+      const u = state.users.find(x => x.username === username);
+      if (!u) return;
+      document.getElementById('editMemberOldUser').value = u.username;
+      document.getElementById('editMemberName').value = u.name;
+      document.getElementById('editMemberEmail').value = u.email || '';
+      document.getElementById('editMemberUser').value = u.username;
+      document.getElementById('editMemberPass').value = '';
+      document.getElementById('editMemberRole').value = u.role;
+      document.getElementById('editMemberModal').classList.remove('hidden');
+    }
+
+    function openDeleteMemberModal(username) {
+      state.deleteMemberUsername = username;
+      const cnt = state.docs.filter(d => d.owner === username).length;
+      document.getElementById('deleteMemberDesc').textContent = `Anggota "${username}" memiliki ${cnt} dokumen terkait. Pilih apakah ingin mempertahankan data dokumen atau menghapus semuanya.`;
+      document.getElementById('deleteMemberModal').classList.remove('hidden');
+    }
+
+    // ==================== PWA INSTALL (SINGLE FILE) ====================
+    (function setupPWA() {
+      // Generate PNG icon 512x512 via Canvas
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#1e3a5f';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 512, 112);
+      ctx.fill();
+      // Simple house icon
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(256, 110);
+      ctx.lineTo(110, 235);
+      ctx.lineTo(148, 235);
+      ctx.lineTo(148, 390);
+      ctx.lineTo(222, 390);
+      ctx.lineTo(222, 300);
+      ctx.lineTo(290, 300);
+      ctx.lineTo(290, 390);
+      ctx.lineTo(364, 390);
+      ctx.lineTo(364, 235);
+      ctx.lineTo(402, 235);
+      ctx.closePath();
+      ctx.fill();
+      const iconDataUrl = c.toDataURL('image/png');
+
+      document.getElementById('pwaIcon').href = iconDataUrl;
+      document.getElementById('pwaAppleIcon').href = iconDataUrl;
+
+      const manifest = {
+        name: 'ArGa - Arsip Keluarga',
+        short_name: 'ArGa',
+        description: 'Brankas dokumen keluarga terhubung Google Drive',
+        start_url: location.href.split('#')[0],
+        scope: location.href.replace(/[^/]*$/, ''),
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#e8f0f7',
+        theme_color: '#1e3a5f',
+        icons: [
+          { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwaManifest').href = URL.createObjectURL(manifestBlob);
+
+      // Register lightweight Service Worker from Blob (HTTPS / GitHub Pages)
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => self.clients.claim());
+          self.addEventListener('fetch', e => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // ==================== INISIALISASI EVENT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyUiTheme(localStorage.getItem(KEYS.uiTheme) || 'liquid');
+      loadData();
+      syncFromCloud();
+      if (localStorage.getItem(KEYS.theme) === 'dark') applyTheme(true);
+
+      // UI Theme Switcher (Liquid Glass / Klasik)
       document.getElementById('btnThemeLiquid').addEventListener('click', () => {
         applyUiTheme('liquid');
         showToast('Tema Liquid Glass diaktifkan');
@@ -1071,16 +1773,25 @@
         showToast('Tema Klasik (Ringan) diaktifkan');
       });
 
+      // Login events
+      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      document.getElementById('btnFingerprintLogin').addEventListener('click', handleFingerprintLogin);
+      document.getElementById('toggleLoginPass').addEventListener('click', () => {
+        const inp = document.getElementById('loginPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      // Header & Navigation
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
         applyTheme(!document.documentElement.classList.contains('dark'));
       });
-
+      document.getElementById('btnOpenProfile').addEventListener('click', openProfileModal);
+      document.getElementById('btnCloseProfile').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
       document.getElementById('btnScopeToggle').addEventListener('click', () => {
         state.scope = state.scope === 'family' ? 'personal' : 'family';
         updateScopeUI();
         if (state.activeView === 'home') renderCounts(); else renderDocList();
       });
-
       document.getElementById('searchInput').addEventListener('input', () => {
         if (state.activeView === 'home' && document.getElementById('searchInput').value.trim()) {
           setView('all');
@@ -1097,44 +1808,18 @@
       document.getElementById('navAll').addEventListener('click', () => setView('all'));
       document.getElementById('navAdd').addEventListener('click', () => openDocModal());
 
-      document.getElementById('btnCloseDocModal').addEventListener('click', () => {
-        document.getElementById('docModal').classList.add('hidden');
-      });
-      document.getElementById('docForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const editId = document.getElementById('docEditId').value;
-        const title = document.getElementById('docTitle').value.trim();
-        if (!title) return showToast('Judul dokumen wajib diisi.');
-        const owner = document.getElementById('docOwner').value;
-        const memberObj = state.members.find(m => m.username === owner);
-        const ownerName = memberObj ? memberObj.name : owner;
-        const category = document.getElementById('docCategory').value;
-        const notes = document.getElementById('docNotes').value.trim();
+      // Doc Modal
+      document.getElementById('btnCloseDocModal').addEventListener('click', () => document.getElementById('docModal').classList.add('hidden'));
+      document.getElementById('tabUpload').addEventListener('click', () => setMasterInputMode('upload'));
+      document.getElementById('tabLink').addEventListener('click', () => setMasterInputMode('link'));
+      document.getElementById('btnPickCamera').addEventListener('click', () => document.getElementById('inputCamera').click());
+      document.getElementById('btnPickGallery').addEventListener('click', () => document.getElementById('inputGallery').click());
+      document.getElementById('inputCamera').addEventListener('change', e => handleFileSelected(e.target.files[0]));
+      document.getElementById('inputGallery').addEventListener('change', e => handleFileSelected(e.target.files[0]));
+      document.getElementById('btnClearFile').addEventListener('click', clearPendingFile);
+      document.getElementById('docForm').addEventListener('submit', saveDocument);
 
-        if (editId) {
-          const doc = state.docs.find(d => d.id === editId);
-          if (doc) {
-            doc.title = title;
-            doc.category = category;
-            doc.owner = owner;
-            doc.ownerName = ownerName;
-            doc.notes = notes;
-          }
-          showToast('Dokumen diperbarui!');
-        } else {
-          state.docs.unshift({
-            id: 'd_' + Date.now(),
-            title, category, owner, ownerName,
-            mimeType: 'image/jpeg',
-            notes
-          });
-          showToast('Dokumen ditambahkan!');
-        }
-        document.getElementById('docForm').reset();
-        document.getElementById('docModal').classList.add('hidden');
-        if (state.activeView === 'home') renderCounts(); else renderDocList();
-      });
-
+      // Preview Modal
       document.getElementById('btnClosePreview').addEventListener('click', () => document.getElementById('previewModal').classList.add('hidden'));
       document.getElementById('btnPrevEdit').addEventListener('click', () => {
         const doc = state.docs.find(d => d.id === state.previewDocId);
@@ -1142,81 +1827,162 @@
         if (doc) openDocModal(doc);
       });
       document.getElementById('btnPrevDelete').addEventListener('click', () => {
+        if (!confirm('Hapus dokumen ini dari ArGa?')) return;
         state.docs = state.docs.filter(d => d.id !== state.previewDocId);
+        saveDocs();
         document.getElementById('previewModal').classList.add('hidden');
         showToast('Dokumen dihapus.');
         if (state.activeView === 'home') renderCounts(); else renderDocList();
       });
+      document.getElementById('btnPrevCopyLink').addEventListener('click', () => {
+        const doc = state.docs.find(d => d.id === state.previewDocId);
+        if (doc?.link) {
+          navigator.clipboard?.writeText(doc.link);
+          showToast('Link Google Drive disalin!');
+        }
+      });
 
-      document.getElementById('btnOpenProfile').addEventListener('click', () => document.getElementById('profileModal').classList.remove('hidden'));
-      document.getElementById('btnCloseProfile').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
+      // Self Account & Logout
+      document.getElementById('selfAccountForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const newName = document.getElementById('selfName').value.trim();
+        const newPass = document.getElementById('selfPassword').value;
+        if (newName) state.currentUser.name = newName;
+        if (newPass) state.currentUser.password = newPass;
+        saveUsers();
+        document.getElementById('greetingName').textContent = state.currentUser.name;
+        showToast('Profil diperbarui!');
+      });
+      document.getElementById('btnEnableBio').addEventListener('click', async () => {
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          return showToast('Browser ini tidak mendukung autentikasi sidik jari.');
+        }
+        try {
+          const ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+          if (!ok) return showToast('Perangkat ini tidak memiliki sensor biometrik/sidik jari.');
+
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          const userId = new TextEncoder().encode(state.currentUser.username);
+
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: 'ArGa - Arsip Keluarga' },
+              user: {
+                id: userId,
+                name: state.currentUser.username,
+                displayName: state.currentUser.name
+              },
+              pubKeyCredParams: [
+                { type: 'public-key', alg: -7 },
+                { type: 'public-key', alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: 'platform',
+                userVerification: 'required'
+              },
+              timeout: 60000
+            }
+          });
+
+          if (cred) {
+            localStorage.setItem(KEYS.bioUser, state.currentUser.username);
+            localStorage.setItem(KEYS.bioCredId, bufferToBase64url(cred.rawId));
+            showToast('Sidik jari berhasil didaftarkan untuk akun ' + state.currentUser.username + '!');
+          }
+        } catch (err) {
+          showToast('Pendaftaran sidik jari dibatalkan atau gagal.');
+        }
+      });
+      document.getElementById('btnLogout').addEventListener('click', () => logout(false));
+
+      // Tambah Anggota
       document.getElementById('addMemberForm').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('newMemberName').value.trim();
         const email = document.getElementById('newMemberEmail').value.trim();
-        if (!name) return showToast('Nama anggota wajib diisi.');
-        state.members.push({ username: 'm_' + Date.now(), name: name.toUpperCase(), email, role: 'Anggota' });
+        const username = document.getElementById('newMemberUser').value.trim().toLowerCase();
+        const password = document.getElementById('newMemberPass').value;
+        if (!name || !username || !password) return showToast('Lengkapi nama, username, dan password.');
+        if (state.users.some(u => u.username.toLowerCase() === username)) return showToast('Username sudah dipakai.');
+        state.users.push({ username, password, name, email, role: 'anggota' });
+        saveUsers();
         document.getElementById('addMemberForm').reset();
-        renderMembers();
-        showToast('Anggota keluarga ditambahkan!');
+        renderMemberList();
+        showToast(email ? `Anggota ditambahkan! Beri akses folder GDrive ke ${email}` : 'Anggota berhasil ditambahkan!');
       });
 
+      // Edit Anggota
       document.getElementById('btnCancelEditMember').addEventListener('click', () => document.getElementById('editMemberModal').classList.add('hidden'));
       document.getElementById('editMemberForm').addEventListener('submit', e => {
         e.preventDefault();
-        const u = document.getElementById('editMemberUsername').value;
-        const m = state.members.find(x => x.username === u);
-        if (m) {
-          m.name = document.getElementById('editMemberName').value.trim().toUpperCase() || m.name;
-          m.email = document.getElementById('editMemberEmail').value.trim();
-          m.role = document.getElementById('editMemberRole').value;
+        const oldUser = document.getElementById('editMemberOldUser').value;
+        const u = state.users.find(x => x.username === oldUser);
+        if (!u) return;
+        const newUser = document.getElementById('editMemberUser').value.trim().toLowerCase();
+        const newPass = document.getElementById('editMemberPass').value;
+        u.name = document.getElementById('editMemberName').value.trim() || u.name;
+        u.email = document.getElementById('editMemberEmail').value.trim();
+        u.role = document.getElementById('editMemberRole').value;
+        if (newPass) u.password = newPass;
+        if (newUser && newUser !== oldUser) {
+          u.username = newUser;
+          state.docs.forEach(d => { if (d.owner === oldUser) { d.owner = newUser; d.ownerName = u.name; } });
+          saveDocs();
         }
+        saveUsers();
         document.getElementById('editMemberModal').classList.add('hidden');
-        renderMembers();
+        renderMemberList();
         showToast('Data anggota diperbarui!');
       });
 
-      document.getElementById('btnCancelDeleteMember').addEventListener('click', () => document.getElementById('deleteMemberModal').classList.add('hidden'));
-      document.getElementById('btnConfirmDeleteMember').addEventListener('click', () => {
-        state.members = state.members.filter(x => x.username !== state.pendingDeleteMember);
+      // Hapus Anggota
+      document.getElementById('btnDelCancel').addEventListener('click', () => document.getElementById('deleteMemberModal').classList.add('hidden'));
+      document.getElementById('btnDelKeepData').addEventListener('click', () => {
+        const target = state.deleteMemberUsername;
+        state.users = state.users.filter(u => u.username !== target);
+        saveUsers();
         document.getElementById('deleteMemberModal').classList.add('hidden');
-        renderMembers();
-        showToast('Anggota dihapus.');
+        renderMemberList();
+        showToast('Anggota dihapus, dokumen tetap dipertahankan.');
+      });
+      document.getElementById('btnDelAllData').addEventListener('click', () => {
+        const target = state.deleteMemberUsername;
+        state.users = state.users.filter(u => u.username !== target);
+        state.docs = state.docs.filter(d => d.owner !== target);
+        saveUsers();
+        saveDocs();
+        document.getElementById('deleteMemberModal').classList.add('hidden');
+        renderMemberList();
+        renderCounts();
+        showToast('Anggota dan seluruh dokumennya telah dihapus.');
       });
 
-      document.getElementById('btnLogout').addEventListener('click', () => {
-        document.getElementById('profileModal').classList.add('hidden');
-        document.getElementById('mainApp').classList.add('hidden');
-        document.getElementById('bottomNav').classList.add('hidden');
-        document.getElementById('loginScreen').classList.remove('hidden');
+      // Catat aktivitas pengguna untuk memperpanjang sesi aktif
+      ['click', 'touchstart', 'keydown', 'scroll', 'input'].forEach(evt => {
+        document.addEventListener(evt, () => {
+          if (state.currentUser && !checkSessionTimeout()) updateLastActivity();
+        }, { passive: true });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.currentUser) checkSessionTimeout();
       });
 
-      document.getElementById('toggleLoginPass').addEventListener('click', () => {
-        const inp = document.getElementById('loginPassword');
-        inp.type = inp.type === 'password' ? 'text' : 'password';
-      });
-      document.getElementById('loginForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const u = document.getElementById('loginUsername').value.trim().toLowerCase();
-        const p = document.getElementById('loginPassword').value;
-        const err = document.getElementById('loginError');
-        err.classList.add('hidden');
-        if (u === 'master' && p === 'master') {
-          document.getElementById('loginScreen').classList.add('hidden');
-          document.getElementById('mainApp').classList.remove('hidden');
-          document.getElementById('bottomNav').classList.remove('hidden');
-          setView('home');
+      // Auto-login jika session masih tersimpan dan belum expired
+      const savedSession = localStorage.getItem(KEYS.session);
+      if (savedSession) {
+        const last = Number(localStorage.getItem(KEYS.lastActivity) || '0');
+        const isExpired = last && (Date.now() - last > SESSION_TIMEOUT_MS);
+        if (isExpired) {
+          localStorage.removeItem(KEYS.session);
+          localStorage.removeItem(KEYS.lastActivity);
+          showToast('Sesi sebelumnya telah berakhir. Silakan login kembali.');
         } else {
-          err.textContent = 'Gunakan username: master dan password: master';
-          err.classList.remove('hidden');
+          const u = state.users.find(x => x.username === savedSession);
+          if (u) enterApp(u);
         }
-      });
-      document.getElementById('btnFingerprintLogin').addEventListener('click', () => {
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('mainApp').classList.remove('hidden');
-        document.getElementById('bottomNav').classList.remove('hidden');
-        showToast('Login sidik jari berhasil (Preview)');
-      });
+      }
     });
   </script>
 </body>
