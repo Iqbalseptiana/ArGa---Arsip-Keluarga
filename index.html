@@ -3,15 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ArGa - Arsip Keluarga</title>
+  <title>ArGa - Arsip Keluarga (iOS 26 Liquid Glass v11)</title>
   <meta name="theme-color" content="#1e3a5f" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ArGa" />
-  <link id="pwaManifest" rel="manifest" />
-  <link id="pwaIcon" rel="icon" type="image/png" />
-  <link id="pwaAppleIcon" rel="apple-touch-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
@@ -22,10 +15,7 @@
           colors: {
             arga: {
               navy: '#1e3a5f',
-              navyDark: '#152a45',
-              slate: '#eef3f8',
-              card: 'rgba(255, 255, 255, 0.78)',
-              cardDark: 'rgba(30, 41, 59, 0.78)'
+              navyDark: '#12263f'
             }
           }
         }
@@ -34,499 +24,461 @@
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #e8f0f7 0%, #f4f7fb 50%, #e4edf5 100%);
+
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
       min-height: 100vh;
+      margin: 0;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body {
+      color: #0f172a;
+      transition: background 0.35s ease, color 0.3s ease;
     }
     html.dark body {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      color: #f1f5f9;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 8px 24px -6px rgba(30, 58, 95, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-    }
-    html.dark .glass-card {
-      background: rgba(30, 41, 59, 0.78);
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .floating-nav {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 12px 32px -4px rgba(30, 58, 95, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-    }
-    html.dark .floating-nav {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .soft-input {
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: inset 0 2px 5px rgba(30, 58, 95, 0.06);
-    }
-    html.dark .soft-input {
-      background: rgba(15, 23, 42, 0.75);
       color: #f8fafc;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
     }
-    .bento-card:active {
-      transform: scale(0.97);
-    }
+
     .hidden { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* ==================== LIQUID GLASS EFFECT ==================== */
-    :where(.lg-host, .lg-cover) {
-      --lg-r: 24px;
-      --lg-dark: 0;
-      --lg-s: 0.72;
-      --lg-spec: calc(0.18 + 0.24 * var(--lg-dark));
-      --lg-glint-exp: calc(1.35 + 0.1 * var(--lg-dark));
-      --lg-glint-sat: calc(3.1 - 1.1 * var(--lg-dark));
-      --lg-rim-exp: calc(0.84 + 0.41 * var(--lg-dark));
-      --lg-rim-sat: calc(2.2 - 0.9 * var(--lg-dark));
-      --lg-underlay: calc(0.22 - 0.16 * var(--lg-dark));
-      --lg-shadow-o: calc(0.26 * (1 - var(--lg-dark)));
-      --lg-caustic-o: calc(0.75 * (1 - var(--lg-dark)));
-      --lg-rim-w: 0.9px;
-      --lg-rim-fade: 2.2px;
-      --lg-fold-k: 0.39;
-      --lg-arc-glint: conic-gradient(from -45deg, #000 0deg 80deg, transparent 115deg 180deg, #000 205deg 260deg, transparent 295deg 360deg);
-      --lg-arc-rim: conic-gradient(from -45deg, transparent 0deg 80deg, #000 115deg 180deg, transparent 205deg 260deg, #000 295deg 360deg);
+    /* ==================== LIQUID GLASS THEME (DEFAULT) ==================== */
+    html[data-ui-theme="liquid"] body {
+      background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 38%, #e0e7ff 70%, #f0f9ff 100%);
+      background-attachment: fixed;
+    }
+    html.dark[data-ui-theme="liquid"] body {
+      background: linear-gradient(160deg, #020617 0%, #0b1528 45%, #0f172a 75%, #030712 100%);
+      background-attachment: fixed;
     }
 
-    html.dark :where(.lg-host, .lg-cover),
-    .lg-host[data-lg-dark] {
-      --lg-dark: 1;
+    /* Ambient Mesh Orbs for Color Refraction */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.78;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -80px;
+      background: radial-gradient(circle, #38bdf8 0%, #0ea5e9 55%, transparent 75%);
+    }
+    .orb-2 {
+      width: 320px; height: 320px;
+      top: 12%; right: -100px;
+      background: radial-gradient(circle, #818cf8 0%, #6366f1 55%, transparent 75%);
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 360px; height: 360px;
+      bottom: 8%; left: -90px;
+      background: radial-gradient(circle, #22d3ee 0%, #06b6d4 50%, transparent 75%);
+      animation-duration: 20s;
+      animation-delay: -10s;
+    }
+    .orb-4 {
+      width: 300px; height: 300px;
+      bottom: -80px; right: -40px;
+      background: radial-gradient(circle, #c084fc 0%, #a855f7 50%, transparent 75%);
+      animation-duration: 25s;
+      animation-delay: -3s;
+    }
+    html.dark[data-ui-theme="liquid"] .orb { opacity: 0.52; filter: blur(84px); }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, 32px) scale(1.08); }
+      100% { transform: translate(-18px, 16px) scale(0.95); }
     }
 
-    :where(.lg-host) {
+    /* Multi-layered Liquid Glass Optics */
+    html[data-ui-theme="liquid"] .lg-surface {
       position: relative;
-      /* No isolation, filter, opacity, mask or will-change on host so backdrop refracts the page */
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.24) 55%,
+        rgba(255, 255, 255, 0.34) 100%
+      );
+      backdrop-filter: blur(24px) saturate(1.9);
+      -webkit-backdrop-filter: blur(24px) saturate(1.9);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 14px 36px -10px rgba(15, 23, 42, 0.14),
+        0 4px 12px -2px rgba(30, 58, 95, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.38),
+        inset 1px 0 0 rgba(255, 255, 255, 0.52),
+        inset -1px 0 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
-
-    /* Shadow layer behind the glass */
-    .lg-host::before {
+    html[data-ui-theme="liquid"] .lg-surface::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      box-sizing: border-box;
       pointer-events: none;
-      border: calc(6px * var(--lg-s, 1)) solid var(--lg-shadow, oklch(0.24 0.05 236.8));
-      transform: translateY(calc(16px * var(--lg-s, 1))) scaleX(0.94);
-      filter: blur(calc(14px * var(--lg-s, 1)));
-      opacity: var(--lg-shadow-o, 0.26);
-      z-index: 0;
-    }
-
-    /* Keep content above all liquid glass layers */
-    .lg-host > :where(:not(.lg-layer, .lg-defs)) {
-      position: relative;
-      z-index: 3;
-    }
-
-    .lg-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
-    /* Underlay white veil */
-    .lg-underlay {
-      z-index: 1;
-      background-color: rgb(255 255 255 / var(--lg-underlay, 0.22));
-    }
-
-    /* Caustic light bundled under the lens */
-    .lg-caustic {
-      z-index: 1;
-      transform: translateY(calc(10px * var(--lg-s, 1))) scale(0.88);
-      filter: blur(calc(9px * var(--lg-s, 1)));
-    }
-
-    .lg-caustic-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-sizing: border-box;
-      border: calc(8px * var(--lg-s, 1)) solid var(--lg-caustic, #fff);
-      opacity: var(--lg-caustic-o, 0.75);
-      mask-image:
-        radial-gradient(70% 120% at 78% 0%, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.42) 35%, rgb(0 0 0 / 0.18) 62%, transparent 85%),
-        radial-gradient(70% 120% at 22% 100%, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.42) 35%, rgb(0 0 0 / 0.18) 62%, transparent 85%),
-        linear-gradient(rgb(0 0 0 / 0.4) 0 0);
-      -webkit-mask-image:
-        radial-gradient(70% 120% at 78% 0%, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.42) 35%, rgb(0 0 0 / 0.18) 62%, transparent 85%),
-        radial-gradient(70% 120% at 22% 100%, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.42) 35%, rgb(0 0 0 / 0.18) 62%, transparent 85%),
-        linear-gradient(rgb(0 0 0 / 0.4) 0 0);
-      mask-composite: add, add;
-    }
-
-    /* Main glass pane */
-    .lg-pane {
-      z-index: 1;
-      transform: translateZ(0);
-      background-image: linear-gradient(
-        145deg,
-        rgb(255 255 255 / calc(0.42 - 0.30 * var(--lg-dark))) 0%,
-        rgb(255 255 255 / calc(0.14 - 0.08 * var(--lg-dark))) 100%
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.06) 36%,
+        transparent 58%,
+        rgba(255, 255, 255, 0.18) 100%
       );
-      backdrop-filter: blur(18px) saturate(1.75) brightness(calc(1.06 - 0.08 * var(--lg-dark)));
-      -webkit-backdrop-filter: blur(18px) saturate(1.75) brightness(calc(1.06 - 0.08 * var(--lg-dark)));
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / calc(0.85 - 0.55 * var(--lg-dark))),
-        inset 0 -1px 0 rgb(255 255 255 / calc(0.28 - 0.18 * var(--lg-dark)));
+      z-index: 1;
     }
-
-    /* Edge layers: ring built from four side gradients + four corner gradients */
-    .lg-edge {
-      z-index: 2;
-      transform: translateZ(0);
-      --w: calc(var(--lg-rim-w, 0.9px) * var(--lg-s, 1));
-      --d: calc(var(--lg-rim-fade, 2.2px) * var(--lg-s, 1));
-      --r: var(--lg-r);
-      mask-image:
-        var(--lg-arc),
-        linear-gradient(to bottom, #000 var(--w), transparent var(--d)),
-        linear-gradient(to top, #000 var(--w), transparent var(--d)),
-        linear-gradient(to right, #000 var(--w), transparent var(--d)),
-        linear-gradient(to left, #000 var(--w), transparent var(--d)),
-        radial-gradient(circle var(--r) at 100% 100%, transparent calc(var(--r) - var(--d)), #000 calc(var(--r) - var(--w))),
-        radial-gradient(circle var(--r) at 0 100%, transparent calc(var(--r) - var(--d)), #000 calc(var(--r) - var(--w))),
-        radial-gradient(circle var(--r) at 100% 0, transparent calc(var(--r) - var(--d)), #000 calc(var(--r) - var(--w))),
-        radial-gradient(circle var(--r) at 0 0, transparent calc(var(--r) - var(--d)), #000 calc(var(--r) - var(--w)));
-      mask-size:
-        auto,
-        calc(100% - 2 * var(--r)) 100%,
-        calc(100% - 2 * var(--r)) 100%,
-        100% calc(100% - 2 * var(--r)),
-        100% calc(100% - 2 * var(--r)),
-        var(--r) var(--r), var(--r) var(--r), var(--r) var(--r), var(--r) var(--r);
-      mask-position:
-        0 0,
-        var(--r) 0,
-        var(--r) 100%,
-        0 var(--r),
-        100% var(--r),
-        0 0, 100% 0, 0 100%, 100% 100%;
-      mask-repeat: no-repeat;
-      mask-composite: intersect, add, add, add, add, add, add, add, add;
-    }
-
-    .lg-glint {
-      --lg-arc: var(--lg-arc-glint);
-      backdrop-filter: brightness(var(--lg-glint-exp)) saturate(var(--lg-glint-sat));
-      -webkit-backdrop-filter: brightness(var(--lg-glint-exp)) saturate(var(--lg-glint-sat));
-    }
-
-    .lg-rim {
-      --lg-arc: var(--lg-arc-rim);
-      backdrop-filter: brightness(var(--lg-rim-exp)) saturate(var(--lg-rim-sat));
-      -webkit-backdrop-filter: brightness(var(--lg-rim-exp)) saturate(var(--lg-rim-sat));
-    }
-
-    /* Additive specular reflection */
-    .lg-spec {
-      transform: none;
-      background: rgb(255 255 255 / var(--lg-spec, 0.18));
-      --lg-arc: var(--lg-arc-glint);
-    }
-
-    /* Upgrade existing glass-card, floating-nav & soft-input to sit nicely with Liquid Glass */
-    .glass-card {
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-    }
-    html.dark .glass-card {
-      background: transparent;
-      box-shadow: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .floating-nav {
-      --lg-r: 999px;
-      --lg-s: 0.9;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-    html.dark .floating-nav {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .soft-input {
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(14px) saturate(1.5);
-      -webkit-backdrop-filter: blur(14px) saturate(1.5);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 2px 6px rgba(30, 58, 95, 0.06);
-    }
-    html.dark .soft-input {
-      background: rgba(15, 23, 42, 0.52);
-      color: #f8fafc;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 2px 6px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Ambient blobs behind the page so Liquid Glass refracts rich colors */
-    body {
+    .lg-surface > * {
       position: relative;
-      background:
-        radial-gradient(60% 45% at 15% 12%, rgba(56, 189, 248, 0.28) 0%, transparent 65%),
-        radial-gradient(55% 45% at 88% 22%, rgba(99, 102, 241, 0.22) 0%, transparent 65%),
-        radial-gradient(65% 50% at 50% 88%, rgba(14, 165, 233, 0.20) 0%, transparent 70%),
-        linear-gradient(180deg, #e2edf7 0%, #f1f6fb 50%, #dbe7f4 100%);
-      background-attachment: fixed;
+      z-index: 2;
     }
-    html.dark body {
-      background:
-        radial-gradient(55% 45% at 15% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 65%),
-        radial-gradient(55% 45% at 88% 25%, rgba(99, 102, 241, 0.22) 0%, transparent 65%),
-        radial-gradient(60% 50% at 50% 88%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
-        linear-gradient(180deg, #0b1120 0%, #152036 50%, #0b1120 100%);
-      background-attachment: fixed;
+    html.dark[data-ui-theme="liquid"] .lg-surface {
+      background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.62) 0%,
+        rgba(15, 23, 42, 0.42) 55%,
+        rgba(30, 41, 59, 0.48) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        0 18px 42px -10px rgba(0, 0, 0, 0.55),
+        0 4px 12px -2px rgba(0, 0, 0, 0.35),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        inset 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-surface::after {
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 38%,
+        transparent 62%,
+        rgba(56, 189, 248, 0.08) 100%
+      );
     }
 
+    .lg-press:active { transform: scale(0.96); }
 
-    /* ==================== LIQUID GLASS: ALL ELEMENTS & LOGOS ==================== */
-    .lg-badge {
-      --lg-r: 16px;
-      --lg-s: 0.45;
-      --lg-underlay: calc(0.18 - 0.12 * var(--lg-dark));
-      background: linear-gradient(145deg, rgba(30, 58, 95, 0.78) 0%, rgba(15, 23, 42, 0.62) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 20px -4px rgba(30, 58, 95, 0.35);
+    /* Caustic Rim Overlay (.lg-layer) */
+    html[data-ui-theme="liquid"] .lg-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(56, 189, 248, 0.18);
     }
-    .lg-badge-lg {
-      --lg-r: 20px;
-      --lg-s: 0.58;
+
+    /* Liquid Glass Navy Badge (Logo) */
+    html[data-ui-theme="liquid"] .lg-badge {
+      position: relative;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.85) 0%, rgba(30, 58, 95, 0.92) 60%, rgba(15, 23, 42, 0.95) 100%);
+      backdrop-filter: blur(20px) saturate(1.8);
+      -webkit-backdrop-filter: blur(20px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow:
+        0 10px 24px -6px rgba(30, 58, 95, 0.45),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.22);
     }
-    .lg-icon-box {
-      --lg-r: 14px;
-      --lg-s: 0.38;
-      --lg-underlay: calc(0.24 - 0.18 * var(--lg-dark));
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(30, 58, 95, 0.08) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+
+    /* Liquid Glass Icon Box inside Bento Cards & List Items */
+    html[data-ui-theme="liquid"] .lg-icon-box {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.26) 100%);
+      backdrop-filter: blur(16px) saturate(1.8);
+      -webkit-backdrop-filter: blur(16px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 6px 16px -4px rgba(30, 58, 95, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
     }
-    html.dark .lg-icon-box {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0.32) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .lg-btn-primary {
-      --lg-r: 16px;
-      --lg-s: 0.52;
-      --lg-underlay: 0.08;
-      background: linear-gradient(145deg, rgba(30, 58, 95, 0.88) 0%, rgba(21, 42, 69, 0.78) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-    .lg-btn-ghost {
-      --lg-r: 16px;
-      --lg-s: 0.5;
-      --lg-underlay: calc(0.20 - 0.14 * var(--lg-dark));
-      background: transparent !important;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-    }
-    html.dark .lg-btn-ghost {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .lg-modal-panel {
-      --lg-r: 24px;
-      --lg-s: 0.78;
-      --lg-underlay: calc(0.45 - 0.25 * var(--lg-dark));
-      background: transparent !important;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-    }
-    html.dark .lg-modal-panel {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .lg-fab {
-      --lg-r: 999px;
-      --lg-s: 0.55;
-      --lg-underlay: calc(0.28 - 0.20 * var(--lg-dark));
-      background: transparent !important;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-    }
-    html.dark .lg-fab {
+    html.dark[data-ui-theme="liquid"] .lg-icon-box {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.24) 0%, rgba(15, 23, 42, 0.42) 100%);
       border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .lg-pill-input {
-      --lg-r: 16px;
-      --lg-s: 0.5;
-      --lg-underlay: calc(0.24 - 0.16 * var(--lg-dark));
+      box-shadow:
+        0 6px 16px -4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
+    /* Primary & Ghost Buttons */
+    html[data-ui-theme="liquid"] .lg-btn-primary {
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.92) 0%, rgba(18, 38, 63, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 10px 24px -6px rgba(30, 58, 95, 0.42),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+    }
+    html[data-ui-theme="liquid"] .lg-btn-primary:hover { filter: brightness(1.06); }
 
-    /* ==================== CLASSIC THEME OVERRIDE (100% ORIGINAL index.html) ==================== */
+    html[data-ui-theme="liquid"] .lg-btn-ghost {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.26) 100%);
+      backdrop-filter: blur(16px) saturate(1.7);
+      -webkit-backdrop-filter: blur(16px) saturate(1.7);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 6px 18px -6px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-btn-ghost {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Inputs */
+    html[data-ui-theme="liquid"] .lg-input {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(18px) saturate(1.8);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 6px 18px -6px rgba(30, 58, 95, 0.1);
+      color: #0f172a;
+    }
+    html[data-ui-theme="liquid"] .lg-input:focus {
+      border-color: rgba(30, 58, 95, 0.45);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-input {
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Elevated + FAB Button */
+    html[data-ui-theme="liquid"] .lg-fab {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 242, 254, 0.65) 100%);
+      backdrop-filter: blur(24px) saturate(2);
+      -webkit-backdrop-filter: blur(24px) saturate(2);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 10px 24px -4px rgba(30, 58, 95, 0.28),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(14, 165, 233, 0.25);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-fab {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.38) 0%, rgba(30, 41, 59, 0.78) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.6), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Floating Navigation Capsule */
+    html[data-ui-theme="liquid"] .lg-nav-capsule {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.28) 100%);
+      backdrop-filter: blur(28px) saturate(2.1);
+      -webkit-backdrop-filter: blur(28px) saturate(2.1);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 18px 40px -8px rgba(15, 23, 42, 0.22),
+        0 4px 12px -2px rgba(30, 58, 95, 0.1),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    }
+    html.dark[data-ui-theme="liquid"] .lg-nav-capsule {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.54) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.65), inset 0 1.2px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .lg-modal-backdrop {
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ==================== KLASIK (RINGAN) THEME — STRICT SCOPED OVERRIDE ==================== */
     html[data-ui-theme="classic"] body {
-      background: linear-gradient(180deg, #e8f0f7 0%, #f4f7fb 50%, #e4edf5 100%) !important;
+      background: linear-gradient(180deg, #e8f0f7 0%, #f4f7fb 50%, #e4edf5 100%);
+      background-attachment: fixed;
     }
     html.dark[data-ui-theme="classic"] body {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%) !important;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      background-attachment: fixed;
     }
+    html[data-ui-theme="classic"] .mesh-bg,
     html[data-ui-theme="classic"] .lg-layer,
-    html[data-ui-theme="classic"] .lg-host::before {
+    html[data-ui-theme="classic"] .lg-host::before,
+    html[data-ui-theme="classic"] .lg-surface::after {
       display: none !important;
     }
-    html[data-ui-theme="classic"] .glass-card {
-      background: rgba(255, 255, 255, 0.82) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      box-shadow: 0 8px 24px -6px rgba(30, 58, 95, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-      border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    html[data-ui-theme="classic"] .lg-surface {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 24px -6px rgba(30, 58, 95, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    html.dark[data-ui-theme="classic"] .glass-card {
-      background: rgba(30, 41, 59, 0.78) !important;
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    html.dark[data-ui-theme="classic"] .lg-surface {
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    html[data-ui-theme="classic"] .floating-nav {
-      background: rgba(255, 255, 255, 0.88) !important;
-      backdrop-filter: blur(18px) !important;
-      -webkit-backdrop-filter: blur(18px) !important;
-      box-shadow: 0 12px 32px -4px rgba(30, 58, 95, 0.16) !important;
-      border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    html[data-ui-theme="classic"] .lg-nav-capsule {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -4px rgba(30, 58, 95, 0.16);
     }
-    html.dark[data-ui-theme="classic"] .floating-nav {
-      background: rgba(15, 23, 42, 0.88) !important;
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    }
-    html[data-ui-theme="classic"] .soft-input {
-      background: rgba(255, 255, 255, 0.9) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      box-shadow: inset 0 2px 5px rgba(30, 58, 95, 0.06) !important;
-    }
-    html.dark[data-ui-theme="classic"] .soft-input {
-      background: rgba(15, 23, 42, 0.75) !important;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+    html.dark[data-ui-theme="classic"] .lg-nav-capsule {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
     }
     html[data-ui-theme="classic"] .lg-badge {
-      background: #1e3a5f !important;
-      border: none !important;
-      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25) !important;
+      background: #1e3a5f;
+      border: none;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
     }
     html[data-ui-theme="classic"] .lg-icon-box {
-      background: rgba(30, 58, 95, 0.1) !important;
-      border: none !important;
-      box-shadow: none !important;
+      background: rgba(30, 58, 95, 0.1);
+      border: none;
+      box-shadow: none;
     }
     html.dark[data-ui-theme="classic"] .lg-icon-box {
-      background: rgba(14, 165, 233, 0.2) !important;
+      background: rgba(14, 165, 233, 0.2);
     }
     html[data-ui-theme="classic"] .lg-btn-primary {
-      background: #1e3a5f !important;
-      border: none !important;
+      background: #1e3a5f;
+      border: none;
+      box-shadow: 0 6px 16px -4px rgba(30, 58, 95, 0.3);
     }
     html[data-ui-theme="classic"] .lg-btn-ghost {
-      background: rgba(255, 255, 255, 0.7) !important;
-      border: 1px solid rgba(30, 58, 95, 0.25) !important;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(30, 58, 95, 0.2);
+      box-shadow: none;
     }
     html.dark[data-ui-theme="classic"] .lg-btn-ghost {
-      background: rgba(30, 41, 59, 0.7) !important;
-      border: 1px solid rgba(100, 116, 139, 0.6) !important;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(100, 116, 139, 0.5);
+    }
+    html[data-ui-theme="classic"] .lg-input {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 2px 5px rgba(30, 58, 95, 0.06);
+      color: #0f172a;
+    }
+    html.dark[data-ui-theme="classic"] .lg-input {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid #334155;
+      color: #f8fafc;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
     }
     html[data-ui-theme="classic"] .lg-fab {
-      background: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
     html.dark[data-ui-theme="classic"] .lg-fab {
-      background: #1e293b !important;
-      border: 1px solid #475569 !important;
+      background: #1e293b;
+      border: 1px solid #475569;
     }
-    html[data-ui-theme="classic"] .lg-modal-panel {
-      background: #ffffff !important;
-      border: none !important;
+    html[data-ui-theme="classic"] .lg-modal-backdrop {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
-    html.dark[data-ui-theme="classic"] .lg-modal-panel {
-      background: #0f172a !important;
-      border: none !important;
-    }
-
   </style>
 </head>
-<body class="text-slate-800 dark:text-slate-100 antialiased">
+<body class="antialiased">
+
+  <!-- Ambient Mesh Orbs (Hidden automatically in Klasik mode) -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-gradient-to-br from-[#e2ecf6] via-[#f3f7fb] to-[#dbe7f3] dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-    <div class="w-full max-w-sm glass-card rounded-3xl p-7 shadow-2xl">
+  <div id="loginScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 lg-modal-backdrop">
+    <div class="w-full max-w-sm lg-surface rounded-[32px] p-7">
+      <div class="lg-layer"></div>
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 rounded-2xl lg-badge lg-badge-lg text-white flex items-center justify-center shadow-lg mb-3">
+        <div class="w-16 h-16 rounded-[22px] lg-badge text-white flex items-center justify-center mb-3">
           <i class="fa-solid fa-house-lock text-2xl"></i>
         </div>
         <h1 class="text-xl font-extrabold tracking-tight text-[#1e3a5f] dark:text-white">ArGa - Arsip Keluarga</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masuk untuk mengakses brankas dokumen keluarga</p>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Masuk untuk mengakses brankas dokumen keluarga</p>
       </div>
 
       <form id="loginForm" novalidate class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Username</label>
           <div class="relative">
-            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username"
-              class="soft-input w-full pl-10 pr-4 py-3 rounded-2xl text-sm outline-none border border-slate-200/80 dark:border-slate-700 focus:border-[#1e3a5f]" />
+            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
+            <input id="loginUsername" type="text" value="master" placeholder="Masukkan username"
+              class="lg-input w-full pl-10 pr-4 py-3 rounded-2xl text-sm outline-none" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Password</label>
           <div class="relative">
-            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"
-              class="soft-input w-full pl-10 pr-10 py-3 rounded-2xl text-sm outline-none border border-slate-200/80 dark:border-slate-700 focus:border-[#1e3a5f]" />
-            <button type="button" id="toggleLoginPass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
+            <input id="loginPassword" type="password" value="master" placeholder="Masukkan password"
+              class="lg-input w-full pl-10 pr-10 py-3 rounded-2xl text-sm outline-none" />
+            <button type="button" id="toggleLoginPass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 z-10">
               <i class="fa-regular fa-eye text-sm"></i>
             </button>
           </div>
         </div>
 
-        <p id="loginError" class="hidden text-xs text-red-600 dark:text-red-400 font-medium bg-red-50 dark:bg-red-900/30 rounded-xl px-3 py-2"></p>
+        <p id="loginError" class="hidden text-xs text-red-600 dark:text-red-300 font-semibold bg-red-500/15 border border-red-400/30 rounded-xl px-3 py-2"></p>
 
-        <button type="submit" id="btnLoginSubmit"
-          class="w-full py-3.5 rounded-2xl lg-btn-primary text-white font-bold text-sm shadow-lg transition active:scale-[0.98]">
+        <button type="submit" class="w-full py-3.5 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition">
           Masuk
         </button>
 
         <button type="button" id="btnFingerprintLogin"
-          class="w-full py-3 rounded-2xl lg-btn-ghost text-[#1e3a5f] dark:text-slate-100 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          class="w-full py-3 rounded-2xl lg-btn-ghost text-[#1e3a5f] dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 lg-press transition">
           <i class="fa-solid fa-fingerprint text-lg"></i>
           Masuk dengan Sidik Jari
         </button>
       </form>
-      <p class="text-[11px] text-center text-slate-400 mt-5">Dibuat oleh : <b>Iqbal Septiana</b></p>
+      <p class="text-[11px] text-center text-slate-600 dark:text-slate-400 mt-5">Dibuat oleh : <b>Iqbal Septiana</b></p>
     </div>
   </div>
 
   <!-- ==================== MAIN APP ==================== -->
-  <div id="mainApp" class="hidden max-w-md mx-auto min-h-screen px-4 pt-5 pb-28">
+  <div id="mainApp" class="relative z-10 max-w-md mx-auto min-h-screen px-4 pt-5 pb-32">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-3 mb-4">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-xl lg-badge text-white flex items-center justify-center shadow-md shrink-0">
+        <div class="w-10 h-10 rounded-[14px] lg-badge text-white flex items-center justify-center shrink-0">
           <i class="fa-solid fa-house text-base"></i>
         </div>
         <h1 class="text-base font-extrabold text-[#1e3a5f] dark:text-white truncate">ArGa - Arsip Keluarga</h1>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="btnThemeToggle" title="Mode Gelap / Terang"
-          class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-amber-300 transition active:scale-95">
+          class="w-10 h-10 rounded-[14px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-amber-300">
           <i id="themeIconSun" class="fa-regular fa-sun text-base"></i>
           <i id="themeIconMoon" class="fa-regular fa-moon text-base hidden"></i>
         </button>
         <button type="button" id="btnOpenProfile" title="Menu Profil"
-          class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-white transition active:scale-95">
+          class="w-10 h-10 rounded-[14px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-white">
           <i class="fa-regular fa-circle-user text-lg"></i>
         </button>
       </div>
@@ -534,19 +486,19 @@
 
     <!-- Search Bar -->
     <div class="relative mb-5">
-      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm z-10"></i>
       <input id="searchInput" type="text" placeholder="Cari dokumen..."
-        class="soft-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm outline-none border border-white/80 dark:border-slate-700" />
+        class="lg-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm outline-none" />
     </div>
 
     <!-- Greeting + Scope Toggle -->
     <div class="flex items-center justify-between gap-2 mb-5">
       <div class="min-w-0">
-        <p id="greetingTime" class="text-xs font-medium text-slate-500 dark:text-slate-400">Selamat siang</p>
+        <p id="greetingTime" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Selamat malam</p>
         <h2 id="greetingName" class="text-lg font-extrabold text-[#1e3a5f] dark:text-white tracking-tight truncate uppercase">MASTER ARGA</h2>
       </div>
       <button type="button" id="btnScopeToggle"
-        class="glass-card px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] dark:text-white shrink-0 transition active:scale-95">
+        class="lg-surface lg-press px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs font-bold text-[#1e3a5f] dark:text-white shrink-0">
         <i id="scopeIcon" class="fa-solid fa-users text-sm"></i>
         <span id="scopeLabel">Keluarga</span>
       </button>
@@ -557,110 +509,110 @@
       <div class="grid grid-cols-2 gap-3.5">
         <!-- Identitas & Kependudukan (Tall Left Card) -->
         <button type="button" data-cat="identitas"
-          class="bento-card glass-card rounded-3xl p-4 row-span-2 flex flex-col justify-between text-left transition min-h-[210px]">
-          <div class="w-16 h-16 rounded-2xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center mt-2">
+          class="lg-surface lg-press rounded-[26px] p-4 row-span-2 flex flex-col justify-between text-left min-h-[214px]">
+          <div class="w-16 h-16 rounded-[20px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center mt-1">
             <i class="fa-regular fa-id-card text-4xl"></i>
           </div>
           <div class="mt-6">
             <h3 class="font-extrabold text-[15px] leading-snug text-[#1e3a5f] dark:text-white">Identitas &amp; Kependudukan</h3>
-            <p id="count-identitas" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 dokumen</p>
+            <p id="count-identitas" class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-1">0 dokumen</p>
           </div>
         </button>
 
         <!-- Keuangan -->
         <button type="button" data-cat="keuangan"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[98px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[100px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-wallet text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Keuangan</h3>
-            <p id="count-keuangan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-keuangan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
         <!-- Pekerjaan -->
         <button type="button" data-cat="pekerjaan"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[98px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[100px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-briefcase text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Pekerjaan</h3>
-            <p id="count-pekerjaan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-pekerjaan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
         <!-- Pendidikan -->
         <button type="button" data-cat="pendidikan"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Pendidikan</h3>
-            <p id="count-pendidikan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-pendidikan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
         <!-- Kesehatan -->
         <button type="button" data-cat="kesehatan"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-heart-pulse text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Kesehatan</h3>
-            <p id="count-kesehatan" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-kesehatan" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
         <!-- Transportasi -->
         <button type="button" data-cat="transportasi"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="flex items-center gap-1.5 text-[#1e3a5f] dark:text-sky-300">
-            <i class="fa-solid fa-car text-lg"></i>
-            <i class="fa-solid fa-motorcycle text-base"></i>
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="px-2.5 h-10 rounded-[14px] lg-icon-box flex items-center gap-1.5 text-[#1e3a5f] dark:text-sky-300 w-fit">
+            <i class="fa-solid fa-car text-base"></i>
+            <i class="fa-solid fa-motorcycle text-sm"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Transportasi</h3>
-            <p id="count-transportasi" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-transportasi" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
         <!-- Sertifikat -->
         <button type="button" data-cat="sertifikat"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-award text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Sertifikat</h3>
-            <p id="count-sertifikat" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-sertifikat" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
-        <!-- Properti (Paling Bawah) -->
+        <!-- Properti -->
         <button type="button" data-cat="properti"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-house-chimney text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Properti</h3>
-            <p id="count-properti" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-properti" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
 
-        <!-- Lain-Lain (Paling Bawah) -->
+        <!-- Lain-Lain -->
         <button type="button" data-cat="lainnya"
-          class="bento-card glass-card rounded-3xl p-4 flex flex-col justify-between text-left transition min-h-[104px]">
-          <div class="w-9 h-9 rounded-xl bg-[#1e3a5f]/10 dark:bg-sky-500/20 text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
+          class="lg-surface lg-press rounded-[26px] p-4 flex flex-col justify-between text-left min-h-[106px]">
+          <div class="w-10 h-10 rounded-[14px] lg-icon-box text-[#1e3a5f] dark:text-sky-300 flex items-center justify-center">
             <i class="fa-solid fa-folder-open text-lg"></i>
           </div>
           <div class="mt-2">
             <h3 class="font-extrabold text-sm text-[#1e3a5f] dark:text-white">Lain-Lain</h3>
-            <p id="count-lainnya" class="text-xs text-slate-500 dark:text-slate-400">0 dokumen</p>
+            <p id="count-lainnya" class="text-xs font-medium text-slate-600 dark:text-slate-300">0 dokumen</p>
           </div>
         </button>
       </div>
@@ -670,54 +622,51 @@
     <section id="viewList" class="hidden">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
-          <button type="button" id="btnBackHome" class="hidden w-8 h-8 rounded-xl glass-card flex items-center justify-center text-[#1e3a5f] dark:text-white">
+          <button type="button" id="btnBackHome" class="hidden w-9 h-9 rounded-[12px] lg-surface lg-press flex items-center justify-center text-[#1e3a5f] dark:text-white">
             <i class="fa-solid fa-arrow-left text-xs"></i>
           </button>
           <h3 id="listTitle" class="font-extrabold text-base text-[#1e3a5f] dark:text-white">Semua Dokumen</h3>
         </div>
-        <span id="listCountBadge" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 file</span>
+        <span id="listCountBadge" class="text-xs font-bold text-slate-600 dark:text-slate-300">0 file</span>
       </div>
       <div id="docListContainer" class="space-y-2.5"></div>
     </section>
   </div>
 
-  <!-- ==================== FLOATING BOTTOM NAV ==================== -->
-  <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm floating-nav rounded-full p-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30">
-    <button type="button" id="navHome" class="flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+  <!-- ==================== FLOATING BOTTOM NAV CAPSULE (DEAD-CENTER + FAB) ==================== -->
+  <nav id="bottomNav" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm lg-nav-capsule rounded-full p-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30">
+    <button type="button" id="navHome" class="w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition">
       <i class="fa-solid fa-house"></i> Beranda
     </button>
     <button type="button" id="navAdd" title="Tambah Dokumen"
-      class="w-11 h-11 rounded-full lg-fab text-[#1e3a5f] dark:text-white shadow-md flex items-center justify-center text-lg font-bold transition active:scale-90">
+      class="w-12 h-12 rounded-full lg-fab text-[#1e3a5f] dark:text-white flex items-center justify-center text-lg font-bold lg-press transition -my-1.5 justify-self-center">
       <i class="fa-solid fa-plus"></i>
     </button>
-    <button type="button" id="navAll" class="flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+    <button type="button" id="navAll" class="w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition">
       <i class="fa-regular fa-folder-open"></i> Semua
     </button>
   </nav>
 
   <!-- ==================== MODAL: TAMBAH / EDIT DOKUMEN ==================== -->
-  <div id="docModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto shadow-2xl">
+  <div id="docModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md lg-surface rounded-t-[32px] sm:rounded-[32px] p-5 max-h-[90vh] overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between mb-4">
         <h3 id="docModalTitle" class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Tambah Dokumen</h3>
-        <button type="button" id="btnCloseDocModal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+        <button type="button" id="btnCloseDocModal" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
-
       <form id="docForm" novalidate class="space-y-3.5">
         <input type="hidden" id="docEditId" />
-
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Judul Dokumen *</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Judul Dokumen *</label>
           <input id="docTitle" type="text" placeholder="Contoh: KTP Iqbal / Kartu Keluarga"
-            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
+            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none" />
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kategori *</label>
-            <select id="docCategory" class="soft-input w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Kategori *</label>
+            <select id="docCategory" class="lg-input w-full px-3 py-2.5 rounded-2xl text-sm outline-none">
               <option value="identitas">Identitas &amp; Kependudukan</option>
               <option value="keuangan">Keuangan</option>
               <option value="pekerjaan">Pekerjaan</option>
@@ -729,286 +678,159 @@
               <option value="lainnya">Lain-Lain</option>
             </select>
           </div>
-          <div id="docOwnerWrap">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Pemilik</label>
-            <select id="docOwner" class="soft-input w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none"></select>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Pemilik</label>
+            <select id="docOwner" class="lg-input w-full px-3 py-2.5 rounded-2xl text-sm outline-none"></select>
           </div>
         </div>
-
-        <!-- Tabs khusus Master -->
-        <div id="masterSourceTabs" class="hidden grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-          <button type="button" id="tabUpload" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm">Upload / Kamera</button>
-          <button type="button" id="tabLink" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400">Link Google Drive</button>
-        </div>
-
-        <!-- Area Upload Kamera / Galeri (Anggota & Master) -->
-        <div id="uploadSourceArea" class="space-y-2.5">
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="btnPickCamera"
-              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-500/40 bg-[#1e3a5f]/5 dark:bg-sky-500/10 text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 active:scale-95 transition">
-              <i class="fa-solid fa-camera text-xl"></i>
-              Ambil Foto (Kamera)
-            </button>
-            <button type="button" id="btnPickGallery"
-              class="py-3 px-3 rounded-2xl border-2 border-dashed border-[#1e3a5f]/30 dark:border-sky-500/40 bg-[#1e3a5f]/5 dark:bg-sky-500/10 text-[#1e3a5f] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-1.5 active:scale-95 transition">
-              <i class="fa-solid fa-file-arrow-up text-xl"></i>
-              Galeri / File Manager
-            </button>
-          </div>
-          <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
-          <input id="inputGallery" type="file" accept="image/*,application/pdf" class="hidden" />
-
-          <div id="selectedFilePreview" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 p-2.5 bg-slate-50 dark:bg-slate-800/60 flex items-center gap-3">
-            <img id="previewThumbImg" class="hidden w-12 h-12 rounded-xl object-cover shrink-0" alt="preview" />
-            <div id="previewThumbPdf" class="hidden w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-file-pdf text-xl"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p id="selectedFileName" class="text-xs font-bold truncate"></p>
-              <p id="selectedFileSize" class="text-[11px] text-slate-500"></p>
-            </div>
-            <button type="button" id="btnClearFile" class="text-slate-400 hover:text-red-500 p-1">
-              <i class="fa-solid fa-trash text-xs"></i>
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <i class="fa-brands fa-google-drive text-emerald-600"></i>
-            Otomatis tersimpan ke folder Google Drive Master ArGa.
-          </p>
-        </div>
-
-        <!-- Area Link GDrive (Khusus Master) -->
-        <div id="linkSourceArea" class="hidden">
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Link Google Drive *</label>
-          <input id="docLink" type="url" placeholder="https://drive.google.com/file/d/.../view"
-            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-        </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan (Opsional)</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Catatan (Opsional)</label>
           <textarea id="docNotes" rows="2" placeholder="Nomor dokumen, masa berlaku, dll..."
-            class="soft-input w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none"></textarea>
+            class="lg-input w-full px-3.5 py-2.5 rounded-2xl text-sm outline-none"></textarea>
         </div>
-
-        <button type="submit" id="btnSaveDoc"
-          class="w-full py-3 rounded-2xl bg-[#1e3a5f] hover:bg-[#152a45] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <button type="submit" class="w-full py-3 rounded-2xl lg-btn-primary text-white font-bold text-sm lg-press transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span id="btnSaveDocText">Simpan ke Google Drive</span>
+          Simpan Dokumen
         </button>
       </form>
     </div>
   </div>
 
   <!-- ==================== MODAL: PREVIEW DOKUMEN ==================== -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-md lg-surface rounded-[30px] overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/40 dark:border-white/10">
         <div class="min-w-0 pr-2">
           <h3 id="prevTitle" class="text-sm font-extrabold truncate text-[#1e3a5f] dark:text-white">Judul Dokumen</h3>
-          <p id="prevMeta" class="text-[11px] text-slate-500 truncate"></p>
+          <p id="prevMeta" class="text-[11px] text-slate-600 dark:text-slate-300 truncate"></p>
         </div>
-        <button type="button" id="btnClosePreview" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+        <button type="button" id="btnClosePreview" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
-
-      <div id="prevContent" class="flex-1 bg-slate-100 dark:bg-slate-950 flex items-center justify-center min-h-[260px] max-h-[55vh] overflow-auto p-2"></div>
-
-      <div id="prevNotesBox" class="hidden px-4 py-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800"></div>
-
-      <!-- Menu Aksi (Berbeda untuk Anggota vs Master) -->
-      <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 justify-between">
-        <a id="btnPrevDownload" href="#" target="_blank" download
-          class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-download"></i> Download
-        </a>
-        <button type="button" id="btnPrevEdit"
-          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] text-white text-xs font-bold flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-pen"></i> Edit
-        </button>
-        <button type="button" id="btnPrevDelete"
-          class="flex-1 min-w-[80px] py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-trash"></i> Hapus
-        </button>
-
-        <!-- Tombol tambahan khusus Master -->
-        <div id="masterPreviewActions" class="hidden w-full flex gap-2 pt-1">
-          <a id="btnPrevOpenGDrive" href="#" target="_blank"
-            class="flex-1 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i class="fa-brands fa-google-drive text-emerald-600"></i> Buka di GDrive
-          </a>
-          <button type="button" id="btnPrevCopyLink"
-            class="flex-1 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i class="fa-regular fa-copy"></i> Salin Link
-          </button>
+      <div class="p-6 flex flex-col items-center justify-center text-center min-h-[200px] space-y-3">
+        <div id="prevIconBox" class="w-16 h-16 rounded-[20px] lg-icon-box flex items-center justify-center text-[#1e3a5f] dark:text-sky-300">
+          <i class="fa-solid fa-file-shield text-3xl"></i>
         </div>
+        <p id="prevNotes" class="text-xs text-slate-700 dark:text-slate-200 max-w-xs"></p>
+        <span class="text-[11px] px-3 py-1 rounded-full lg-btn-ghost text-slate-600 dark:text-slate-300 font-semibold">
+          Mode Preview • Terhubung Google Drive di versi produksi
+        </span>
+      </div>
+      <div class="p-4 border-t border-white/40 dark:border-white/10 flex gap-2">
+        <button type="button" id="btnPrevEdit" class="flex-1 py-2.5 rounded-2xl lg-btn-ghost text-xs font-bold text-[#1e3a5f] dark:text-white lg-press">
+          <i class="fa-solid fa-pen mr-1"></i> Edit
+        </button>
+        <button type="button" id="btnPrevDelete" class="flex-1 py-2.5 rounded-2xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold lg-press border border-white/30">
+          <i class="fa-solid fa-trash mr-1"></i> Hapus
+        </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: PROFIL & KELOLA ANGGOTA ==================== -->
-  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl max-h-[85dvh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Header Tetap -->
-      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
-        <div>
-          <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Menu Profil</h3>
-          <p id="profileRoleBadge" class="text-xs font-semibold text-slate-500"></p>
+  <div id="profileModal" class="hidden fixed inset-0 z-50 lg-modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-md lg-surface rounded-[30px] max-h-[85dvh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/40 dark:border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-[14px] lg-badge text-white flex items-center justify-center">
+            <i class="fa-solid fa-user-shield text-sm"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Menu Profil</h3>
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Role: Master Admin</p>
+          </div>
         </div>
-        <button type="button" id="btnCloseProfile" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+        <button type="button" id="btnCloseProfile" class="w-8 h-8 rounded-full lg-btn-ghost flex items-center justify-center">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
 
-      <!-- Area Isi Bisa Di-scroll -->
-      <div class="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
-        <!-- Pengaturan Tema Tampilan -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tema Tampilan</h4>
+      <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <!-- Tema Tampilan Switcher -->
+        <div class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tema Tampilan</h4>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnThemeLiquid" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#1e3a5f] text-white transition">
+            <button type="button" id="btnThemeLiquid" class="py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press">
               <i class="fa-solid fa-droplet mr-1"></i> Liquid Glass
             </button>
-            <button type="button" id="btnThemeClassic" class="py-2 px-3 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 transition">
+            <button type="button" id="btnThemeClassic" class="py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press">
               <i class="fa-solid fa-layer-group mr-1"></i> Klasik (Ringan)
             </button>
           </div>
         </div>
 
-        <!-- Pengaturan Akun Pribadi -->
-        <form id="selfAccountForm" novalidate class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Akun Saya</h4>
-          <input id="selfName" type="text" placeholder="Nama Lengkap"
-            class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-          <input id="selfPassword" type="password" placeholder="Password baru (kosongkan jika tidak diubah)"
-            class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-          <div class="flex gap-2">
-            <button type="submit" class="flex-1 py-2 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">Simpan Profil</button>
-            <button type="button" id="btnEnableBio" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-fingerprint"></i> Biometrik
-            </button>
-          </div>
-        </form>
-
-        <!-- PANEL KHUSUS MASTER -->
-        <div id="masterPanel" class="hidden space-y-4">
-          <!-- Kartu Folder Database GDrive -->
-          <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <i class="fa-brands fa-google-drive text-emerald-600 text-lg"></i>
-                <div>
-                  <p class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">Database Google Drive</p>
-                  <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Terhubung otomatis &bull; Restricted</p>
-                </div>
-              </div>
-              <a href="https://drive.google.com/drive/folders/1jKwTdE-ATdT8t603_AiRzkKL6zq2_KJL" target="_blank"
-                class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">
-                Buka Folder
-              </a>
-            </div>
-          </div>
-
-          <!-- Tambah Anggota -->
-          <form id="addMemberForm" novalidate class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tambah Anggota Keluarga</h4>
-            <input id="newMemberName" type="text" placeholder="Nama Lengkap *"
-              class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-            <input id="newMemberEmail" type="email" placeholder="Email Google / Gmail (untuk akses GDrive) *"
-              class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-            <div class="grid grid-cols-2 gap-2">
-              <input id="newMemberUser" type="text" placeholder="Username *"
-                class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-              <input id="newMemberPass" type="text" placeholder="Password *"
-                class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">
-              + Tambah Anggota
-            </button>
-          </form>
-
-          <!-- Daftar Anggota -->
-          <div class="space-y-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Daftar Anggota Keluarga</h4>
-            <div id="memberListContainer" class="space-y-2"></div>
-          </div>
+        <!-- Akun Saya -->
+        <div class="p-4 rounded-2xl lg-btn-ghost space-y-1">
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Akun Saya</h4>
+          <p class="text-sm font-extrabold text-[#1e3a5f] dark:text-white">MASTER ARGA (@master)</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Akses penuh ke seluruh arsip keluarga.</p>
         </div>
 
-        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 font-bold text-sm">
-          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Logout)
+        <!-- Tambah Anggota -->
+        <form id="addMemberForm" novalidate class="p-4 rounded-2xl lg-btn-ghost space-y-2.5">
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tambah Anggota Keluarga</h4>
+          <input id="newMemberName" type="text" placeholder="Nama Lengkap *"
+            class="lg-input w-full px-3 py-2 rounded-xl text-xs outline-none" />
+          <input id="newMemberEmail" type="email" placeholder="Email Gmail (untuk akses GDrive)"
+            class="lg-input w-full px-3 py-2 rounded-xl text-xs outline-none" />
+          <button type="submit" class="w-full py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">
+            + Tambah Anggota
+          </button>
+        </form>
+
+        <!-- Daftar Anggota -->
+        <div class="space-y-2">
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Anggota Keluarga</h4>
+          <div id="memberListContainer" class="space-y-2"></div>
+        </div>
+
+        <button type="button" id="btnLogout" class="w-full py-3 rounded-2xl bg-red-600/85 hover:bg-red-600 text-white font-bold text-sm lg-press border border-white/30">
+          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Lihat Login Screen)
         </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: EDIT ANGGOTA ==================== -->
-  <div id="editMemberModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl space-y-3">
+  <div id="editMemberModal" class="hidden fixed inset-0 z-[60] lg-modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3">
       <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Edit Anggota</h3>
       <form id="editMemberForm" novalidate class="space-y-2.5">
-        <input type="hidden" id="editMemberOldUser" />
-        <input id="editMemberName" type="text" placeholder="Nama Lengkap"
-          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-        <input id="editMemberEmail" type="email" placeholder="Email Google (Gmail)"
-          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-        <input id="editMemberUser" type="text" placeholder="Username"
-          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-        <input id="editMemberPass" type="text" placeholder="Password baru (kosongkan jika tetap)"
-          class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none" />
-        <select id="editMemberRole" class="soft-input w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 outline-none">
-          <option value="anggota">Anggota</option>
-          <option value="master">Master</option>
+        <input type="hidden" id="editMemberUsername" />
+        <input id="editMemberName" type="text" placeholder="Nama Lengkap" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <input id="editMemberEmail" type="email" placeholder="Email Gmail" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none" />
+        <select id="editMemberRole" class="lg-input w-full px-3 py-2 rounded-xl text-sm outline-none">
+          <option value="Anggota">Anggota</option>
+          <option value="Master">Master</option>
         </select>
         <div class="flex gap-2 pt-1">
-          <button type="button" id="btnCancelEditMember" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold">Simpan</button>
+          <button type="button" id="btnCancelEditMember" class="flex-1 py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl lg-btn-primary text-white text-xs font-bold lg-press">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: KONFIRMASI HAPUS ANGGOTA ==================== -->
-  <div id="deleteMemberModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl space-y-3 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-900/40 text-red-600 mx-auto flex items-center justify-center">
+  <!-- ==================== MODAL: HAPUS ANGGOTA ==================== -->
+  <div id="deleteMemberModal" class="hidden fixed inset-0 z-[60] lg-modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-sm lg-surface rounded-[28px] p-5 space-y-3 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/20 text-red-600 mx-auto flex items-center justify-center">
         <i class="fa-solid fa-triangle-exclamation text-xl"></i>
       </div>
-      <h3 class="text-base font-extrabold text-slate-800 dark:text-white">Hapus Anggota Keluarga?</h3>
+      <h3 class="text-base font-extrabold text-[#1e3a5f] dark:text-white">Hapus Anggota Keluarga?</h3>
       <p id="deleteMemberDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-      <div class="space-y-2 pt-2">
-        <button type="button" id="btnDelKeepData" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
-          Pertahankan Data Dokumen
-        </button>
-        <button type="button" id="btnDelAllData" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
-          Hapus Semua Data User Ini
-        </button>
-        <button type="button" id="btnDelCancel" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">
-          Batal
-        </button>
+      <div class="flex gap-2 pt-2">
+        <button type="button" id="btnCancelDeleteMember" class="flex-1 py-2.5 rounded-xl lg-btn-ghost text-xs font-bold lg-press">Batal</button>
+        <button type="button" id="btnConfirmDeleteMember" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold lg-press">Hapus</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-[#1e3a5f] text-white text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full lg-btn-primary text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    // ==================== KONFIGURASI UTAMA ====================
-    const GDRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1jKwTdE-ATdT8t603_AiRzkKL6zq2_KJL';
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz4LlfXSiRM2QHc7a0ZEkFyPl7cwW42do5fii-vgX5ukErR2CtNDPk3xNQAv_ePE5WWlw/exec';
-
-    const SESSION_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit (ubah angka 5 sesuai kebutuhan)
-
-    const KEYS = {
-      users: 'arga_users_v3',
-      docs: 'arga_docs_v3',
-      session: 'arga_session_v3',
-      lastActivity: 'arga_last_activity_v3',
-      theme: 'arga_theme_v3',
-      bioUser: 'arga_bio_user_v3',
-      bioCredId: 'arga_bio_cred_id_v3'
-    };
-
     const CAT_LABELS = {
       identitas: 'Identitas & Kependudukan',
       keuangan: 'Keuangan',
@@ -1021,295 +843,63 @@
       lainnya: 'Lain-Lain'
     };
 
-    let state = {
-      users: [],
-      docs: [],
-      currentUser: null,
-      scope: 'family', // 'personal' | 'family'
-      activeView: 'home', // 'home' | 'all' | 'category'
+    const state = {
+      members: [
+        { username: 'master', name: 'MASTER ARGA', email: 'iqbal.septiana@gmail.com', role: 'Master' },
+        { username: 'anggota1', name: 'ANGGOTA 1', email: 'keluarga.arga@gmail.com', role: 'Anggota' }
+      ],
+      docs: [
+        { id: 'd1', title: 'e-KTP Iqbal Septiana', category: 'identitas', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Berlaku seumur hidup.' },
+        { id: 'd2', title: 'Kartu Keluarga (KK) 2026', category: 'identitas', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Scan asli PDF.' },
+        { id: 'd3', title: 'Akta Kelahiran Anak', category: 'identitas', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'application/pdf', notes: 'Arsip penting kependudukan.' },
+        { id: 'd4', title: 'NPWP Pribadi', category: 'keuangan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Foto kartu NPWP.' },
+        { id: 'd5', title: 'Buku Tabungan BCA', category: 'keuangan', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Halaman depan rekening.' },
+        { id: 'd6', title: 'Kontrak Kerja Terbaru', category: 'pekerjaan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Salinan digital.' },
+        { id: 'd7', title: 'Ijazah S1 & Transkrip', category: 'pendidikan', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sudah dilegalisir.' },
+        { id: 'd8', title: 'Kartu BPJS Kesehatan', category: 'kesehatan', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Keluarga aktif.' },
+        { id: 'd9', title: 'STNK Mobil Keluarga', category: 'transportasi', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'image/jpeg', notes: 'Pajak berlaku s/d Nov.' },
+        { id: 'd10', title: 'Sertifikat Pelatihan Cloud', category: 'sertifikat', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sertifikasi profesional.' },
+        { id: 'd11', title: 'SHM Rumah Utama', category: 'properti', owner: 'master', ownerName: 'MASTER ARGA', mimeType: 'application/pdf', notes: 'Sertifikat hak milik.' },
+        { id: 'd12', title: 'Catatan Garansi TV & AC', category: 'lainnya', owner: 'anggota1', ownerName: 'ANGGOTA 1', mimeType: 'image/jpeg', notes: 'Nota pembelian rumah.' }
+      ],
+      scope: 'family',
+      activeView: 'home',
       activeCategory: null,
-      pendingFile: null, // { dataUrl, mimeType, fileName, size }
-      masterInputMode: 'upload', // 'upload' | 'link'
       previewDocId: null,
-      deleteMemberUsername: null,
-      cloudSynced: false
+      pendingDeleteMember: null
     };
 
-    // ==================== HELPER ====================
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function loadData() {
-      try {
-        state.users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-        if (!Array.isArray(state.users)) state.users = [];
-      } catch { state.users = []; }
-
-      // Pastikan akun master selalu ada di lokal saja (JANGAN panggil syncToCloud di sini!)
-      if (!state.users.some(u => u.username.toLowerCase() === 'master')) {
-        state.users.unshift({
-          username: 'master',
-          password: 'master',
-          name: 'MASTER ARGA',
-          email: '',
-          role: 'master'
-        });
-        localStorage.setItem(KEYS.users, JSON.stringify(state.users));
-      }
-
-      try {
-        state.docs = JSON.parse(localStorage.getItem(KEYS.docs) || '[]');
-        if (!Array.isArray(state.docs)) state.docs = [];
-      } catch { state.docs = []; }
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('themeIconSun').classList.toggle('hidden', dark);
+      document.getElementById('themeIconMoon').classList.toggle('hidden', !dark);
     }
 
-    // Simpan lokal sebagai cache + otomatis kirim ke Google Drive HANYA jika cloud sudah tersinkron
-    async function syncToCloud() {
-      if (!state.cloudSynced) {
-        console.warn('Sync dibatalkan: menunggu data cloud selesai dimuat agar tidak menimpa data lama.');
-        return;
-      }
-      try {
-        await fetch(DEFAULT_GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'saveDb',
-            users: state.users,
-            docs: state.docs
-          })
-        });
-      } catch (err) {
-        console.warn('Gagal sinkron ke cloud:', err);
-      }
-    }
-
-    async function syncFromCloud() {
-      try {
-        const res = await fetch(DEFAULT_GAS_URL + '?t=' + Date.now());
-        const data = await res.json();
-        if (Array.isArray(data.users) && data.users.length > 0) {
-          state.users = data.users;
-          localStorage.setItem(KEYS.users, JSON.stringify(state.users));
-        }
-        if (Array.isArray(data.docs)) {
-          state.docs = data.docs;
-          localStorage.setItem(KEYS.docs, JSON.stringify(state.docs));
-        }
-        // Tandai bahwa data terbaru dari Google Drive sudah berhasil dimuat
-        state.cloudSynced = true;
-        if (state.currentUser) {
-          const updatedMe = state.users.find(u => u.username === state.currentUser.username);
-          if (updatedMe) state.currentUser = updatedMe;
-          if (state.activeView === 'home') renderCounts();
-          else renderDocList();
-        }
-      } catch (err) {
-        console.warn('Menggunakan cache lokal sementara:', err);
-      }
-    }
-
-    function saveUsers() {
-      localStorage.setItem(KEYS.users, JSON.stringify(state.users));
-      syncToCloud();
-    }
-
-    function saveDocs() {
-      localStorage.setItem(KEYS.docs, JSON.stringify(state.docs));
-      syncToCloud();
-    }
-
-    function extractDriveId(url) {
-      if (!url) return null;
-      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? m[1] : null;
-    }
-
-    function formatGreeting() {
-      const h = new Date().getHours();
-      if (h < 11) return 'Selamat pagi';
-      if (h < 15) return 'Selamat siang';
-      if (h < 18) return 'Selamat sore';
-      return 'Selamat malam';
-    }
-
-    function getFilteredDocs() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      return state.docs.filter(d => {
-        if (state.scope === 'personal' && d.owner !== state.currentUser.username) return false;
-        if (state.activeView === 'category' && state.activeCategory && d.category !== state.activeCategory) return false;
-        if (q) {
-          const hay = `${d.title} ${d.notes || ''} ${CAT_LABELS[d.category] || ''} ${d.ownerName || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-
-    // ==================== UI THEME SWITCHER (LIQUID / CLASSIC) ====================
     function applyUiTheme(theme) {
-      document.documentElement.setAttribute('data-ui-theme', theme);
-      localStorage.setItem('arga_ui_theme_v3', theme);
+      const validTheme = theme === 'classic' ? 'classic' : 'liquid';
+      document.documentElement.setAttribute('data-ui-theme', validTheme);
+      localStorage.setItem('arga_ui_theme_v3', validTheme);
       const bL = document.getElementById('btnThemeLiquid');
       const bC = document.getElementById('btnThemeClassic');
       if (bL && bC) {
-        if (theme === 'classic') {
-          bC.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-[#1e3a5f] text-white transition';
-          bL.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 transition';
+        if (validTheme === 'classic') {
+          bC.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press';
+          bL.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press';
         } else {
-          bL.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-[#1e3a5f] text-white transition';
-          bC.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 transition';
+          bL.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-primary text-white transition lg-press';
+          bC.className = 'py-2.5 px-3 rounded-xl text-xs font-bold lg-btn-ghost text-slate-700 dark:text-slate-200 transition lg-press';
         }
       }
     }
 
-    // ==================== THEME ====================
-    function applyTheme(dark) {
-      document.documentElement.classList.toggle('dark', dark);
-      localStorage.setItem(KEYS.theme, dark ? 'dark' : 'light');
-      const sun = document.getElementById('themeIconSun');
-      const moon = document.getElementById('themeIconMoon');
-      if (sun && moon) {
-        sun.classList.toggle('hidden', dark);
-        moon.classList.toggle('hidden', !dark);
-      }
-    }
-
-    // ==================== ACTIVE SESSION & AUTO LOGOUT ====================
-    let _activityTimer = null;
-
-    function updateLastActivity() {
-      if (!state.currentUser) return;
-      localStorage.setItem(KEYS.lastActivity, String(Date.now()));
-    }
-
-    function checkSessionTimeout() {
-      if (!state.currentUser) return false;
-      const last = Number(localStorage.getItem(KEYS.lastActivity) || '0');
-      if (last && Date.now() - last > SESSION_TIMEOUT_MS) {
-        logout(true);
-        return true;
-      }
-      return false;
-    }
-
-    function startActivityWatcher() {
-      stopActivityWatcher();
-      updateLastActivity();
-      _activityTimer = setInterval(checkSessionTimeout, 15000); // cek tiap 15 detik
-    }
-
-    function stopActivityWatcher() {
-      if (_activityTimer) {
-        clearInterval(_activityTimer);
-        _activityTimer = null;
-      }
-    }
-
-    // ==================== LOGIN / LOGOUT ====================
-    function enterApp(user) {
-      state.currentUser = user;
-      localStorage.setItem(KEYS.session, user.username);
-      startActivityWatcher();
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('mainApp').classList.remove('hidden');
-      document.getElementById('bottomNav').classList.remove('hidden');
-      document.getElementById('greetingTime').textContent = formatGreeting();
-      document.getElementById('greetingName').textContent = user.name;
-      state.scope = 'family';
-      updateScopeUI();
-      setView('home');
-    }
-
-    function handleLogin(e) {
-      if (e) e.preventDefault();
-      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
-      const p = document.getElementById('loginPassword').value;
-      const err = document.getElementById('loginError');
-      err.classList.add('hidden');
-
-      const found = state.users.find(acc => acc.username.toLowerCase() === u && acc.password === p);
-      if (!found) {
-        err.textContent = 'Username atau password salah.';
-        err.classList.remove('hidden');
-        return;
-      }
-      enterApp(found);
-    }
-
-    function bufferToBase64url(buffer) {
-      const bytes = new Uint8Array(buffer);
-      let str = '';
-      for (const b of bytes) str += String.fromCharCode(b);
-      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function base64urlToBuffer(base64url) {
-      const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
-      const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
-      const str = atob(base64 + pad);
-      const bytes = new Uint8Array(str.length);
-      for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
-      return bytes.buffer;
-    }
-
-    async function handleFingerprintLogin() {
-      const savedUser = localStorage.getItem(KEYS.bioUser);
-      const savedCredId = localStorage.getItem(KEYS.bioCredId);
-      if (!savedUser || !savedCredId) {
-        showToast('Aktifkan Biometrik terlebih dahulu di Menu Profil setelah login.');
-        return;
-      }
-      const user = state.users.find(u => u.username === savedUser);
-      if (!user) return showToast('Akun biometrik tidak ditemukan.');
-
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        showToast('Browser tidak mendukung WebAuthn.');
-        return;
-      }
-
-      try {
-        const challenge = new Uint8Array(32);
-        crypto.getRandomValues(challenge);
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials: [{
-              id: base64urlToBuffer(savedCredId),
-              type: 'public-key'
-            }],
-            userVerification: 'required',
-            timeout: 60000
-          }
-        });
-        if (assertion) {
-          enterApp(user);
-          showToast('Login sidik jari berhasil!');
-        }
-      } catch (err) {
-        showToast('Verifikasi sidik jari gagal atau dibatalkan.');
-      }
-    }
-
-    function logout(isTimeout = false) {
-      stopActivityWatcher();
-      localStorage.removeItem(KEYS.session);
-      localStorage.removeItem(KEYS.lastActivity);
-      state.currentUser = null;
-      document.getElementById('profileModal').classList.add('hidden');
-      document.getElementById('mainApp').classList.add('hidden');
-      document.getElementById('bottomNav').classList.add('hidden');
-      document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('loginPassword').value = '';
-      if (isTimeout) showToast('Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.');
-    }
-
-    // ==================== SCOPE & VIEW RENDER ====================
     function updateScopeUI() {
       const icon = document.getElementById('scopeIcon');
       const label = document.getElementById('scopeLabel');
@@ -1320,6 +910,112 @@
         icon.className = 'fa-solid fa-users text-sm';
         label.textContent = 'Keluarga';
       }
+    }
+
+    function renderCounts() {
+      const baseDocs = state.docs.filter(d => state.scope === 'family' || d.owner === 'master');
+      Object.keys(CAT_LABELS).forEach(cat => {
+        const cnt = baseDocs.filter(d => d.category === cat).length;
+        const el = document.getElementById(`count-${cat}`);
+        if (el) el.textContent = `${cnt} dokumen`;
+      });
+    }
+
+    function renderDocList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = state.docs.filter(d => {
+        if (state.scope === 'personal' && d.owner !== 'master') return false;
+        if (state.activeView === 'category' && state.activeCategory && d.category !== state.activeCategory) return false;
+        if (q) {
+          const hay = `${d.title} ${d.notes || ''} ${CAT_LABELS[d.category] || ''} ${d.ownerName || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('docListContainer');
+      document.getElementById('listCountBadge').textContent = `${list.length} file`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="lg-surface rounded-2xl p-6 text-center text-xs text-slate-600 dark:text-slate-300">Belum ada dokumen di tampilan ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(d => {
+        const isPdf = (d.mimeType || '').includes('pdf');
+        return `
+          <button type="button" data-open-doc="${d.id}"
+            class="w-full lg-surface lg-press rounded-[22px] p-3.5 flex items-center gap-3 text-left">
+            <div class="w-11 h-11 rounded-[14px] lg-icon-box ${isPdf ? 'text-red-500' : 'text-[#1e3a5f] dark:text-sky-300'} flex items-center justify-center shrink-0">
+              <i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'} text-lg"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">${d.title}</p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${d.ownerName}</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-open-doc]').forEach(btn => {
+        btn.addEventListener('click', () => openPreviewModal(btn.dataset.openDoc));
+      });
+    }
+
+    function renderMembers() {
+      const c = document.getElementById('memberListContainer');
+      c.innerHTML = state.members.map(m => `
+        <div class="p-3 rounded-2xl lg-btn-ghost flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-[#1e3a5f] dark:text-white truncate">${m.name} <span class="text-[10px] font-semibold opacity-70">(${m.role})</span></p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${m.email || 'Belum ada email'}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-member="${m.username}" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-[#1e3a5f] dark:text-sky-300 lg-press">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            ${m.username !== 'master' ? `
+              <button type="button" data-del-member="${m.username}" class="w-7 h-7 rounded-full lg-icon-box flex items-center justify-center text-[11px] text-red-500 lg-press">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      c.querySelectorAll('[data-edit-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = state.members.find(x => x.username === btn.dataset.editMember);
+          if (!m) return;
+          document.getElementById('editMemberUsername').value = m.username;
+          document.getElementById('editMemberName').value = m.name;
+          document.getElementById('editMemberEmail').value = m.email || '';
+          document.getElementById('editMemberRole').value = m.role;
+          document.getElementById('editMemberModal').classList.remove('hidden');
+        });
+      });
+      c.querySelectorAll('[data-del-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = state.members.find(x => x.username === btn.dataset.delMember);
+          if (!m) return;
+          state.pendingDeleteMember = m.username;
+          document.getElementById('deleteMemberDesc').textContent = `Apakah Anda yakin ingin menghapus anggota "${m.name}"?`;
+          document.getElementById('deleteMemberModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    function openDocModal(editDoc = null) {
+      document.getElementById('docModalTitle').textContent = editDoc ? 'Edit Dokumen' : 'Tambah Dokumen';
+      document.getElementById('docEditId').value = editDoc ? editDoc.id : '';
+      document.getElementById('docTitle').value = editDoc ? editDoc.title : '';
+      document.getElementById('docCategory').value = editDoc ? editDoc.category : (state.activeCategory || 'identitas');
+      document.getElementById('docNotes').value = editDoc ? (editDoc.notes || '') : '';
+      const sel = document.getElementById('docOwner');
+      sel.innerHTML = state.members.map(m => `<option value="${m.username}">${m.name}</option>`).join('');
+      sel.value = editDoc ? editDoc.owner : 'master';
+      document.getElementById('docModal').classList.remove('hidden');
     }
 
     function setView(view, category = null) {
@@ -1335,505 +1031,56 @@
       if (view === 'home') {
         viewHome.classList.remove('hidden');
         viewList.classList.add('hidden');
-        navHome.className = 'flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition';
-        navAll.className = 'flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition';
+        navHome.className = 'w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition';
+        navAll.className = 'w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition';
         renderCounts();
       } else {
         viewHome.classList.add('hidden');
         viewList.classList.remove('hidden');
-        navAll.className = 'flex-1 py-2.5 px-4 rounded-full bg-[#1e3a5f] text-white font-bold text-xs flex items-center justify-center gap-2 transition';
-        navHome.className = 'flex-1 py-2.5 px-4 rounded-full text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition';
+        navAll.className = 'w-full py-2.5 px-4 rounded-full lg-btn-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition';
+        navHome.className = 'w-full py-2.5 px-4 rounded-full text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition';
         btnBack.classList.toggle('hidden', view !== 'category');
         document.getElementById('listTitle').textContent = view === 'category' ? (CAT_LABELS[category] || 'Dokumen') : 'Semua Dokumen';
         renderDocList();
       }
     }
 
-    function renderCounts() {
-      const baseDocs = state.docs.filter(d => state.scope === 'family' || d.owner === state.currentUser.username);
-      Object.keys(CAT_LABELS).forEach(cat => {
-        const cnt = baseDocs.filter(d => d.category === cat).length;
-        const el = document.getElementById(`count-${cat}`);
-        if (el) el.textContent = `${cnt} dokumen`;
-      });
-    }
-
-    function renderDocList() {
-      const list = getFilteredDocs();
-      const container = document.getElementById('docListContainer');
-      document.getElementById('listCountBadge').textContent = `${list.length} file`;
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">Belum ada dokumen di tampilan ini.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(d => {
-        const isPdf = (d.mimeType || '').includes('pdf');
-        const ownerObj = state.users.find(u => u.username === d.owner);
-        const ownerLabel = ownerObj ? ownerObj.name : (d.ownerName || d.owner);
-        return `
-          <button type="button" data-open-doc="${d.id}"
-            class="w-full glass-card rounded-2xl p-3.5 flex items-center gap-3 text-left transition active:scale-[0.99]">
-            <div class="w-11 h-11 rounded-xl ${isPdf ? 'bg-red-100 text-red-600' : 'bg-sky-100 text-[#1e3a5f]'} flex items-center justify-center shrink-0">
-              <i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'} text-lg"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">${d.title}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${CAT_LABELS[d.category] || d.category} &bull; ${ownerLabel}</p>
-            </div>
-            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
-          </button>
-        `;
-      }).join('');
-
-      enhanceAllLiquidGlass(container);
-      container.querySelectorAll('[data-open-doc]').forEach(btn => {
-        btn.addEventListener('click', () => openPreviewModal(btn.dataset.openDoc));
-      });
-    }
-
-    // ==================== UPLOAD & KOMPRESI ====================
-    function handleFileSelected(file) {
-      if (!file) return;
-      const isPdf = file.type === 'application/pdf';
-      const reader = new FileReader();
-      reader.onload = () => {
-        const previewBox = document.getElementById('selectedFilePreview');
-        const thumbImg = document.getElementById('previewThumbImg');
-        const thumbPdf = document.getElementById('previewThumbPdf');
-        document.getElementById('selectedFileName').textContent = file.name;
-        document.getElementById('selectedFileSize').textContent = `${(file.size / 1024).toFixed(0)} KB`;
-        previewBox.classList.remove('hidden');
-
-        if (isPdf) {
-          thumbImg.classList.add('hidden');
-          thumbPdf.classList.remove('hidden');
-          state.pendingFile = { dataUrl: reader.result, mimeType: 'application/pdf', fileName: file.name };
-        } else {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 1400;
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressed = canvas.toDataURL('image/jpeg', 0.82);
-            thumbImg.src = compressed;
-            thumbImg.classList.remove('hidden');
-            thumbPdf.classList.add('hidden');
-            state.pendingFile = { dataUrl: compressed, mimeType: 'image/jpeg', fileName: file.name.replace(/\.[^.]+$/, '.jpg') };
-          };
-          img.src = reader.result;
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearPendingFile() {
-      state.pendingFile = null;
-      document.getElementById('selectedFilePreview').classList.add('hidden');
-      document.getElementById('inputCamera').value = '';
-      document.getElementById('inputGallery').value = '';
-    }
-
-    async function uploadToGDrive(fileObj) {
-      const resp = await fetch(DEFAULT_GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          fileData: fileObj.dataUrl,
-          mimeType: fileObj.mimeType,
-          fileName: fileObj.fileName
-        })
-      });
-      const json = await resp.json();
-      if (json.status !== 'success' || !json.url) {
-        throw new Error(json.message || 'Gagal upload ke Google Drive.');
-      }
-      return json;
-    }
-
-    // ==================== MODAL TAMBAH / EDIT DOKUMEN ====================
-    function openDocModal(editDoc = null) {
-      const isMaster = state.currentUser.role === 'master';
-      document.getElementById('docModalTitle').textContent = editDoc ? 'Edit Dokumen' : 'Tambah Dokumen';
-      document.getElementById('docEditId').value = editDoc ? editDoc.id : '';
-      document.getElementById('docTitle').value = editDoc ? editDoc.title : '';
-      document.getElementById('docCategory').value = editDoc ? editDoc.category : (state.activeCategory || 'identitas');
-      document.getElementById('docNotes').value = editDoc ? (editDoc.notes || '') : '';
-      document.getElementById('docLink').value = editDoc ? (editDoc.link || '') : '';
-      clearPendingFile();
-
-      const ownerWrap = document.getElementById('docOwnerWrap');
-      const ownerSel = document.getElementById('docOwner');
-      if (isMaster) {
-        ownerWrap.classList.remove('hidden');
-        ownerSel.innerHTML = state.users.map(u => `<option value="${u.username}">${u.name}</option>`).join('');
-        ownerSel.value = editDoc ? editDoc.owner : state.currentUser.username;
-        document.getElementById('masterSourceTabs').classList.remove('hidden');
-        setMasterInputMode('upload');
-      } else {
-        ownerWrap.classList.add('hidden');
-        document.getElementById('masterSourceTabs').classList.add('hidden');
-        setMasterInputMode('upload');
-      }
-      document.getElementById('docModal').classList.remove('hidden');
-    }
-
-    function setMasterInputMode(mode) {
-      state.masterInputMode = mode;
-      const tabU = document.getElementById('tabUpload');
-      const tabL = document.getElementById('tabLink');
-      const areaU = document.getElementById('uploadSourceArea');
-      const areaL = document.getElementById('linkSourceArea');
-      if (mode === 'upload') {
-        tabU.className = 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm';
-        tabL.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400';
-        areaU.classList.remove('hidden');
-        areaL.classList.add('hidden');
-      } else {
-        tabL.className = 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#1e3a5f] dark:text-white shadow-sm';
-        tabU.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400';
-        areaL.classList.remove('hidden');
-        areaU.classList.add('hidden');
-      }
-    }
-
-    async function saveDocument(e) {
-      if (e) e.preventDefault();
-      const editId = document.getElementById('docEditId').value;
-      const title = document.getElementById('docTitle').value.trim();
-      const category = document.getElementById('docCategory').value;
-      const notes = document.getElementById('docNotes').value.trim();
-      const isMaster = state.currentUser.role === 'master';
-      const owner = isMaster ? document.getElementById('docOwner').value : state.currentUser.username;
-      const ownerObj = state.users.find(u => u.username === owner);
-
-      if (!title) return showToast('Judul dokumen wajib diisi.');
-
-      const btn = document.getElementById('btnSaveDoc');
-      const btnText = document.getElementById('btnSaveDocText');
-      btn.disabled = true;
-
-      try {
-        let finalLink = document.getElementById('docLink').value.trim();
-        let mimeType = 'image/jpeg';
-        let existing = editId ? state.docs.find(d => d.id === editId) : null;
-
-        if (state.masterInputMode === 'upload') {
-          if (state.pendingFile) {
-            btnText.textContent = 'Mengupload ke Google Drive...';
-            const res = await uploadToGDrive(state.pendingFile);
-            finalLink = res.url;
-            mimeType = state.pendingFile.mimeType;
-          } else if (existing) {
-            finalLink = existing.link;
-            mimeType = existing.mimeType || 'image/jpeg';
-          } else {
-            btn.disabled = false;
-            btnText.textContent = 'Simpan ke Google Drive';
-            return showToast('Pilih foto atau file terlebih dahulu.');
-          }
-        } else {
-          if (!finalLink) {
-            btn.disabled = false;
-            btnText.textContent = 'Simpan ke Google Drive';
-            return showToast('Masukkan link Google Drive.');
-          }
-        }
-
-        if (existing) {
-          existing.title = title;
-          existing.category = category;
-          existing.notes = notes;
-          existing.owner = owner;
-          existing.ownerName = ownerObj ? ownerObj.name : owner;
-          existing.link = finalLink;
-          existing.mimeType = mimeType;
-          existing.updatedAt = new Date().toISOString();
-          showToast('Dokumen berhasil diperbarui!');
-        } else {
-          state.docs.unshift({
-            id: 'doc_' + Date.now(),
-            title,
-            category,
-            notes,
-            owner,
-            ownerName: ownerObj ? ownerObj.name : owner,
-            link: finalLink,
-            mimeType,
-            createdAt: new Date().toISOString()
-          });
-          showToast('Dokumen tersimpan di Google Drive!');
-        }
-
-        saveDocs();
-        document.getElementById('docModal').classList.add('hidden');
-        if (state.activeView === 'home') renderCounts();
-        else renderDocList();
-      } catch (err) {
-        showToast('Gagal upload: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btnText.textContent = 'Simpan ke Google Drive';
-      }
-    }
-
-    // ==================== MODAL PREVIEW ====================
     function openPreviewModal(docId) {
       const doc = state.docs.find(d => d.id === docId);
       if (!doc) return;
       state.previewDocId = docId;
-
-      const isMaster = state.currentUser.role === 'master';
-      const driveId = extractDriveId(doc.link);
-      const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : doc.link;
-      const downloadUrl = driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : doc.link;
-
       document.getElementById('prevTitle').textContent = doc.title;
-      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} \u2022 ${doc.ownerName || doc.owner}`;
-      document.getElementById('prevContent').innerHTML = `<iframe src="${previewUrl}" class="w-full h-[360px] rounded-xl border-0 bg-white" allow="autoplay"></iframe>`;
-
-      const notesBox = document.getElementById('prevNotesBox');
-      if (doc.notes) {
-        notesBox.textContent = doc.notes;
-        notesBox.classList.remove('hidden');
-      } else {
-        notesBox.classList.add('hidden');
-      }
-
-      document.getElementById('btnPrevDownload').href = downloadUrl;
-      document.getElementById('btnPrevOpenGDrive').href = doc.link;
-      document.getElementById('masterPreviewActions').classList.toggle('hidden', !isMaster);
+      document.getElementById('prevMeta').textContent = `${CAT_LABELS[doc.category] || doc.category} • ${doc.ownerName}`;
+      document.getElementById('prevNotes').textContent = doc.notes || 'Tidak ada catatan tambahan.';
+      const isPdf = (doc.mimeType || '').includes('pdf');
+      document.getElementById('prevIconBox').innerHTML = `<i class="fa-solid ${isPdf ? 'fa-file-pdf text-red-500' : 'fa-image text-[#1e3a5f] dark:text-sky-300'} text-3xl"></i>`;
       document.getElementById('previewModal').classList.remove('hidden');
     }
 
-    // ==================== PROFIL & ANGGOTA ====================
-    function openProfileModal() {
-      const u = state.currentUser;
-      document.getElementById('profileRoleBadge').textContent = `Role: ${u.role === 'master' ? 'Master Admin' : 'Anggota Keluarga'}`;
-      document.getElementById('selfName').value = u.name;
-      document.getElementById('selfPassword').value = '';
-      document.getElementById('masterPanel').classList.toggle('hidden', u.role !== 'master');
-      if (u.role === 'master') renderMemberList();
-      document.getElementById('profileModal').classList.remove('hidden');
-    }
-
-    function renderMemberList() {
-      const c = document.getElementById('memberListContainer');
-      c.innerHTML = state.users.map(u => {
-        const docCount = state.docs.filter(d => d.owner === u.username).length;
-        const isSelfMaster = u.username === 'master';
-        return `
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-extrabold truncate">${u.name} <span class="text-[10px] font-semibold text-slate-400">(${u.role})</span></p>
-              <p class="text-[11px] text-slate-500 truncate">${u.email || 'Belum ada email'} &bull; ${docCount} dok</p>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              ${u.email ? `<button type="button" data-copy-email="${u.email}" title="Salin Email" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-[11px]"><i class="fa-regular fa-copy"></i></button>` : ''}
-              <button type="button" data-edit-user="${u.username}" title="Edit Anggota" class="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-900/40 text-[#1e3a5f] dark:text-sky-300 text-[11px]"><i class="fa-solid fa-pen"></i></button>
-              ${!isSelfMaster ? `<button type="button" data-del-user="${u.username}" title="Hapus Anggota" class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-900/40 text-red-600 text-[11px]"><i class="fa-solid fa-trash"></i></button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      c.querySelectorAll('[data-copy-email]').forEach(b => {
-        b.addEventListener('click', () => {
-          navigator.clipboard?.writeText(b.dataset.copyEmail);
-          showToast('Email disalin! Tambahkan di Manage Access GDrive.');
-        });
-      });
-      c.querySelectorAll('[data-edit-user]').forEach(b => {
-        b.addEventListener('click', () => openEditMemberModal(b.dataset.editUser));
-      });
-      c.querySelectorAll('[data-del-user]').forEach(b => {
-        b.addEventListener('click', () => openDeleteMemberModal(b.dataset.delUser));
-      });
-    }
-
-    function openEditMemberModal(username) {
-      const u = state.users.find(x => x.username === username);
-      if (!u) return;
-      document.getElementById('editMemberOldUser').value = u.username;
-      document.getElementById('editMemberName').value = u.name;
-      document.getElementById('editMemberEmail').value = u.email || '';
-      document.getElementById('editMemberUser').value = u.username;
-      document.getElementById('editMemberPass').value = '';
-      document.getElementById('editMemberRole').value = u.role;
-      document.getElementById('editMemberModal').classList.remove('hidden');
-    }
-
-    function openDeleteMemberModal(username) {
-      state.deleteMemberUsername = username;
-      const cnt = state.docs.filter(d => d.owner === username).length;
-      document.getElementById('deleteMemberDesc').textContent = `Anggota "${username}" memiliki ${cnt} dokumen terkait. Pilih apakah ingin mempertahankan data dokumen atau menghapus semuanya.`;
-      document.getElementById('deleteMemberModal').classList.remove('hidden');
-    }
-
-    // ==================== PWA INSTALL (SINGLE FILE) ====================
-    (function setupPWA() {
-      // Generate PNG icon 512x512 via Canvas
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#1e3a5f';
-      ctx.beginPath();
-      ctx.roundRect(0, 0, 512, 512, 112);
-      ctx.fill();
-      // Simple house icon
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(256, 110);
-      ctx.lineTo(110, 235);
-      ctx.lineTo(148, 235);
-      ctx.lineTo(148, 390);
-      ctx.lineTo(222, 390);
-      ctx.lineTo(222, 300);
-      ctx.lineTo(290, 300);
-      ctx.lineTo(290, 390);
-      ctx.lineTo(364, 390);
-      ctx.lineTo(364, 235);
-      ctx.lineTo(402, 235);
-      ctx.closePath();
-      ctx.fill();
-      const iconDataUrl = c.toDataURL('image/png');
-
-      document.getElementById('pwaIcon').href = iconDataUrl;
-      document.getElementById('pwaAppleIcon').href = iconDataUrl;
-
-      const manifest = {
-        name: 'ArGa - Arsip Keluarga',
-        short_name: 'ArGa',
-        description: 'Brankas dokumen keluarga terhubung Google Drive',
-        start_url: location.href.split('#')[0],
-        scope: location.href.replace(/[^/]*$/, ''),
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#e8f0f7',
-        theme_color: '#1e3a5f',
-        icons: [
-          { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      document.getElementById('pwaManifest').href = URL.createObjectURL(manifestBlob);
-
-      // Register lightweight Service Worker from Blob (HTTPS / GitHub Pages)
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => self.clients.claim());
-          self.addEventListener('fetch', e => {});
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-    })();
-
-
-    // ==================== LIQUID GLASS AUTO-ENHANCER ====================
-    function attachLiquidGlass(el) {
-      if (!el || el.classList.contains('lg-host')) return;
-      el.classList.add('lg-host');
-      const isCustom = el.classList.contains('lg-badge') || el.classList.contains('lg-icon-box') ||
-                       el.classList.contains('lg-btn-primary') || el.classList.contains('lg-btn-ghost') ||
-                       el.classList.contains('lg-fab') || el.classList.contains('lg-modal-panel');
-      if (!isCustom) {
-        const isPill = el.classList.contains('floating-nav') || el.classList.contains('rounded-full');
-        if (isPill) {
-          el.style.setProperty('--lg-r', '30px');
-          el.style.setProperty('--lg-s', '0.88');
-        } else {
-          el.style.setProperty('--lg-r', '24px');
-          el.style.setProperty('--lg-s', '0.68');
-        }
-      }
-
-      const frag = document.createDocumentFragment();
-      const caustic = document.createElement('div');
-      caustic.className = 'lg-layer lg-caustic';
-      caustic.innerHTML = '<div class="lg-caustic-ring"></div>';
-
-      const pane = document.createElement('div');
-      pane.className = 'lg-layer lg-pane';
-
-      const underlay = document.createElement('div');
-      underlay.className = 'lg-layer lg-underlay';
-
-      const glint = document.createElement('div');
-      glint.className = 'lg-layer lg-edge lg-glint';
-
-      const rim = document.createElement('div');
-      rim.className = 'lg-layer lg-edge lg-rim';
-
-      const spec = document.createElement('div');
-      spec.className = 'lg-layer lg-edge lg-spec';
-
-      frag.appendChild(caustic);
-      frag.appendChild(pane);
-      frag.appendChild(underlay);
-      frag.appendChild(glint);
-      frag.appendChild(rim);
-      frag.appendChild(spec);
-      el.prepend(frag);
-    }
-
-    function enhanceAllLiquidGlass(root = document) {
-      // Cards & floating nav
-      root.querySelectorAll('.glass-card, .floating-nav').forEach(attachLiquidGlass);
-      // Logos & primary/ghost buttons & FAB
-      root.querySelectorAll('.lg-badge, .lg-btn-primary, .lg-btn-ghost, .lg-fab').forEach(attachLiquidGlass);
-      // Category icon boxes inside bento cards
-      root.querySelectorAll('.bento-card > div:first-child').forEach(el => {
-        if (!el.classList.contains('lg-icon-box')) el.classList.add('lg-icon-box');
-        attachLiquidGlass(el);
-      });
-      // Document list icon boxes
-      root.querySelectorAll('#docListContainer [data-open-doc] > div:first-child').forEach(el => {
-        if (!el.classList.contains('lg-icon-box')) el.classList.add('lg-icon-box');
-        attachLiquidGlass(el);
-      });
-      // Modals
-      root.querySelectorAll('#docModal > div, #previewModal > div, #profileModal > div, #editMemberModal > div, #deleteMemberModal > div').forEach(el => {
-        if (!el.classList.contains('lg-modal-panel')) el.classList.add('lg-modal-panel');
-        attachLiquidGlass(el);
-      });
-    }
-
-    // ==================== INISIALISASI EVENT ====================
     document.addEventListener('DOMContentLoaded', () => {
-      loadData();
-      enhanceAllLiquidGlass();
-      syncFromCloud();
-      if (localStorage.getItem(KEYS.theme) === 'dark') applyTheme(true);
       applyUiTheme(localStorage.getItem('arga_ui_theme_v3') || 'liquid');
-      document.getElementById('btnThemeLiquid')?.addEventListener('click', () => applyUiTheme('liquid'));
-      document.getElementById('btnThemeClassic')?.addEventListener('click', () => applyUiTheme('classic'));
+      renderCounts();
+      renderMembers();
 
-      // Login events
-      document.getElementById('loginForm').addEventListener('submit', handleLogin);
-      document.getElementById('btnFingerprintLogin').addEventListener('click', handleFingerprintLogin);
-      document.getElementById('toggleLoginPass').addEventListener('click', () => {
-        const inp = document.getElementById('loginPassword');
-        inp.type = inp.type === 'password' ? 'text' : 'password';
+      document.getElementById('btnThemeLiquid').addEventListener('click', () => {
+        applyUiTheme('liquid');
+        showToast('Tema Liquid Glass diaktifkan');
+      });
+      document.getElementById('btnThemeClassic').addEventListener('click', () => {
+        applyUiTheme('classic');
+        showToast('Tema Klasik (Ringan) diaktifkan');
       });
 
-      // Header & Navigation
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
         applyTheme(!document.documentElement.classList.contains('dark'));
       });
-      document.getElementById('btnOpenProfile').addEventListener('click', openProfileModal);
-      document.getElementById('btnCloseProfile').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
+
       document.getElementById('btnScopeToggle').addEventListener('click', () => {
         state.scope = state.scope === 'family' ? 'personal' : 'family';
         updateScopeUI();
         if (state.activeView === 'home') renderCounts(); else renderDocList();
       });
+
       document.getElementById('searchInput').addEventListener('input', () => {
         if (state.activeView === 'home' && document.getElementById('searchInput').value.trim()) {
           setView('all');
@@ -1850,18 +1097,44 @@
       document.getElementById('navAll').addEventListener('click', () => setView('all'));
       document.getElementById('navAdd').addEventListener('click', () => openDocModal());
 
-      // Doc Modal
-      document.getElementById('btnCloseDocModal').addEventListener('click', () => document.getElementById('docModal').classList.add('hidden'));
-      document.getElementById('tabUpload').addEventListener('click', () => setMasterInputMode('upload'));
-      document.getElementById('tabLink').addEventListener('click', () => setMasterInputMode('link'));
-      document.getElementById('btnPickCamera').addEventListener('click', () => document.getElementById('inputCamera').click());
-      document.getElementById('btnPickGallery').addEventListener('click', () => document.getElementById('inputGallery').click());
-      document.getElementById('inputCamera').addEventListener('change', e => handleFileSelected(e.target.files[0]));
-      document.getElementById('inputGallery').addEventListener('change', e => handleFileSelected(e.target.files[0]));
-      document.getElementById('btnClearFile').addEventListener('click', clearPendingFile);
-      document.getElementById('docForm').addEventListener('submit', saveDocument);
+      document.getElementById('btnCloseDocModal').addEventListener('click', () => {
+        document.getElementById('docModal').classList.add('hidden');
+      });
+      document.getElementById('docForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('docEditId').value;
+        const title = document.getElementById('docTitle').value.trim();
+        if (!title) return showToast('Judul dokumen wajib diisi.');
+        const owner = document.getElementById('docOwner').value;
+        const memberObj = state.members.find(m => m.username === owner);
+        const ownerName = memberObj ? memberObj.name : owner;
+        const category = document.getElementById('docCategory').value;
+        const notes = document.getElementById('docNotes').value.trim();
 
-      // Preview Modal
+        if (editId) {
+          const doc = state.docs.find(d => d.id === editId);
+          if (doc) {
+            doc.title = title;
+            doc.category = category;
+            doc.owner = owner;
+            doc.ownerName = ownerName;
+            doc.notes = notes;
+          }
+          showToast('Dokumen diperbarui!');
+        } else {
+          state.docs.unshift({
+            id: 'd_' + Date.now(),
+            title, category, owner, ownerName,
+            mimeType: 'image/jpeg',
+            notes
+          });
+          showToast('Dokumen ditambahkan!');
+        }
+        document.getElementById('docForm').reset();
+        document.getElementById('docModal').classList.add('hidden');
+        if (state.activeView === 'home') renderCounts(); else renderDocList();
+      });
+
       document.getElementById('btnClosePreview').addEventListener('click', () => document.getElementById('previewModal').classList.add('hidden'));
       document.getElementById('btnPrevEdit').addEventListener('click', () => {
         const doc = state.docs.find(d => d.id === state.previewDocId);
@@ -1869,162 +1142,81 @@
         if (doc) openDocModal(doc);
       });
       document.getElementById('btnPrevDelete').addEventListener('click', () => {
-        if (!confirm('Hapus dokumen ini dari ArGa?')) return;
         state.docs = state.docs.filter(d => d.id !== state.previewDocId);
-        saveDocs();
         document.getElementById('previewModal').classList.add('hidden');
         showToast('Dokumen dihapus.');
         if (state.activeView === 'home') renderCounts(); else renderDocList();
       });
-      document.getElementById('btnPrevCopyLink').addEventListener('click', () => {
-        const doc = state.docs.find(d => d.id === state.previewDocId);
-        if (doc?.link) {
-          navigator.clipboard?.writeText(doc.link);
-          showToast('Link Google Drive disalin!');
-        }
-      });
 
-      // Self Account & Logout
-      document.getElementById('selfAccountForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const newName = document.getElementById('selfName').value.trim();
-        const newPass = document.getElementById('selfPassword').value;
-        if (newName) state.currentUser.name = newName;
-        if (newPass) state.currentUser.password = newPass;
-        saveUsers();
-        document.getElementById('greetingName').textContent = state.currentUser.name;
-        showToast('Profil diperbarui!');
-      });
-      document.getElementById('btnEnableBio').addEventListener('click', async () => {
-        if (!window.PublicKeyCredential || !navigator.credentials) {
-          return showToast('Browser ini tidak mendukung autentikasi sidik jari.');
-        }
-        try {
-          const ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-          if (!ok) return showToast('Perangkat ini tidak memiliki sensor biometrik/sidik jari.');
-
-          const challenge = new Uint8Array(32);
-          crypto.getRandomValues(challenge);
-          const userId = new TextEncoder().encode(state.currentUser.username);
-
-          const cred = await navigator.credentials.create({
-            publicKey: {
-              challenge,
-              rp: { name: 'ArGa - Arsip Keluarga' },
-              user: {
-                id: userId,
-                name: state.currentUser.username,
-                displayName: state.currentUser.name
-              },
-              pubKeyCredParams: [
-                { type: 'public-key', alg: -7 },
-                { type: 'public-key', alg: -257 }
-              ],
-              authenticatorSelection: {
-                authenticatorAttachment: 'platform',
-                userVerification: 'required'
-              },
-              timeout: 60000
-            }
-          });
-
-          if (cred) {
-            localStorage.setItem(KEYS.bioUser, state.currentUser.username);
-            localStorage.setItem(KEYS.bioCredId, bufferToBase64url(cred.rawId));
-            showToast('Sidik jari berhasil didaftarkan untuk akun ' + state.currentUser.username + '!');
-          }
-        } catch (err) {
-          showToast('Pendaftaran sidik jari dibatalkan atau gagal.');
-        }
-      });
-      document.getElementById('btnLogout').addEventListener('click', () => logout(false));
-
-      // Tambah Anggota
+      document.getElementById('btnOpenProfile').addEventListener('click', () => document.getElementById('profileModal').classList.remove('hidden'));
+      document.getElementById('btnCloseProfile').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
       document.getElementById('addMemberForm').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('newMemberName').value.trim();
         const email = document.getElementById('newMemberEmail').value.trim();
-        const username = document.getElementById('newMemberUser').value.trim().toLowerCase();
-        const password = document.getElementById('newMemberPass').value;
-        if (!name || !username || !password) return showToast('Lengkapi nama, username, dan password.');
-        if (state.users.some(u => u.username.toLowerCase() === username)) return showToast('Username sudah dipakai.');
-        state.users.push({ username, password, name, email, role: 'anggota' });
-        saveUsers();
+        if (!name) return showToast('Nama anggota wajib diisi.');
+        state.members.push({ username: 'm_' + Date.now(), name: name.toUpperCase(), email, role: 'Anggota' });
         document.getElementById('addMemberForm').reset();
-        renderMemberList();
-        showToast(email ? `Anggota ditambahkan! Beri akses folder GDrive ke ${email}` : 'Anggota berhasil ditambahkan!');
+        renderMembers();
+        showToast('Anggota keluarga ditambahkan!');
       });
 
-      // Edit Anggota
       document.getElementById('btnCancelEditMember').addEventListener('click', () => document.getElementById('editMemberModal').classList.add('hidden'));
       document.getElementById('editMemberForm').addEventListener('submit', e => {
         e.preventDefault();
-        const oldUser = document.getElementById('editMemberOldUser').value;
-        const u = state.users.find(x => x.username === oldUser);
-        if (!u) return;
-        const newUser = document.getElementById('editMemberUser').value.trim().toLowerCase();
-        const newPass = document.getElementById('editMemberPass').value;
-        u.name = document.getElementById('editMemberName').value.trim() || u.name;
-        u.email = document.getElementById('editMemberEmail').value.trim();
-        u.role = document.getElementById('editMemberRole').value;
-        if (newPass) u.password = newPass;
-        if (newUser && newUser !== oldUser) {
-          u.username = newUser;
-          state.docs.forEach(d => { if (d.owner === oldUser) { d.owner = newUser; d.ownerName = u.name; } });
-          saveDocs();
+        const u = document.getElementById('editMemberUsername').value;
+        const m = state.members.find(x => x.username === u);
+        if (m) {
+          m.name = document.getElementById('editMemberName').value.trim().toUpperCase() || m.name;
+          m.email = document.getElementById('editMemberEmail').value.trim();
+          m.role = document.getElementById('editMemberRole').value;
         }
-        saveUsers();
         document.getElementById('editMemberModal').classList.add('hidden');
-        renderMemberList();
+        renderMembers();
         showToast('Data anggota diperbarui!');
       });
 
-      // Hapus Anggota
-      document.getElementById('btnDelCancel').addEventListener('click', () => document.getElementById('deleteMemberModal').classList.add('hidden'));
-      document.getElementById('btnDelKeepData').addEventListener('click', () => {
-        const target = state.deleteMemberUsername;
-        state.users = state.users.filter(u => u.username !== target);
-        saveUsers();
+      document.getElementById('btnCancelDeleteMember').addEventListener('click', () => document.getElementById('deleteMemberModal').classList.add('hidden'));
+      document.getElementById('btnConfirmDeleteMember').addEventListener('click', () => {
+        state.members = state.members.filter(x => x.username !== state.pendingDeleteMember);
         document.getElementById('deleteMemberModal').classList.add('hidden');
-        renderMemberList();
-        showToast('Anggota dihapus, dokumen tetap dipertahankan.');
-      });
-      document.getElementById('btnDelAllData').addEventListener('click', () => {
-        const target = state.deleteMemberUsername;
-        state.users = state.users.filter(u => u.username !== target);
-        state.docs = state.docs.filter(d => d.owner !== target);
-        saveUsers();
-        saveDocs();
-        document.getElementById('deleteMemberModal').classList.add('hidden');
-        renderMemberList();
-        renderCounts();
-        showToast('Anggota dan seluruh dokumennya telah dihapus.');
+        renderMembers();
+        showToast('Anggota dihapus.');
       });
 
-      // Catat aktivitas pengguna untuk memperpanjang sesi aktif
-      ['click', 'touchstart', 'keydown', 'scroll', 'input'].forEach(evt => {
-        document.addEventListener(evt, () => {
-          if (state.currentUser && !checkSessionTimeout()) updateLastActivity();
-        }, { passive: true });
-      });
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && state.currentUser) checkSessionTimeout();
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        document.getElementById('profileModal').classList.add('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('bottomNav').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
       });
 
-      // Auto-login jika session masih tersimpan dan belum expired
-      const savedSession = localStorage.getItem(KEYS.session);
-      if (savedSession) {
-        const last = Number(localStorage.getItem(KEYS.lastActivity) || '0');
-        const isExpired = last && (Date.now() - last > SESSION_TIMEOUT_MS);
-        if (isExpired) {
-          localStorage.removeItem(KEYS.session);
-          localStorage.removeItem(KEYS.lastActivity);
-          showToast('Sesi sebelumnya telah berakhir. Silakan login kembali.');
+      document.getElementById('toggleLoginPass').addEventListener('click', () => {
+        const inp = document.getElementById('loginPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+        const p = document.getElementById('loginPassword').value;
+        const err = document.getElementById('loginError');
+        err.classList.add('hidden');
+        if (u === 'master' && p === 'master') {
+          document.getElementById('loginScreen').classList.add('hidden');
+          document.getElementById('mainApp').classList.remove('hidden');
+          document.getElementById('bottomNav').classList.remove('hidden');
+          setView('home');
         } else {
-          const u = state.users.find(x => x.username === savedSession);
-          if (u) enterApp(u);
+          err.textContent = 'Gunakan username: master dan password: master';
+          err.classList.remove('hidden');
         }
-      }
+      });
+      document.getElementById('btnFingerprintLogin').addEventListener('click', () => {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('bottomNav').classList.remove('hidden');
+        showToast('Login sidik jari berhasil (Preview)');
+      });
     });
   </script>
 </body>
